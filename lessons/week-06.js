@@ -1,0 +1,48 @@
+/* Week 6: Familie en bezit (les l6) */
+registerWeek(6,{
+ ut:"Vertel in drie zinnen wie er in je familie zit en wat je hebt.",
+ gdone:[],
+ fd:{},
+ words:[
+  {"id": "umenya", "ru": "у меня есть", "nl": "ik heb", "ph": "oe mi-NJA jest", "ex": "У меня есть сестра.", "exnl": "Ik heb een zus.", "cat": "Bezit"},
+  {"id": "doch", "ru": "дочь", "nl": "dochter", "ph": "dotsj", "ex": "У неё есть дочь.", "exnl": "Zij heeft een dochter.", "cat": "Familie"},
+  {"id": "muzh", "ru": "муж", "nl": "echtgenoot, man", "ph": "moesj", "ex": "Мой муж дома.", "exnl": "Mijn man is thuis.", "cat": "Familie"},
+  {"id": "babushka", "ru": "бабушка", "nl": "oma", "ph": "BA-boesj-ka", "ex": "Моя бабушка живёт в Роттердаме.", "exnl": "Mijn oma woont in Rotterdam.", "cat": "Familie"},
+  {"id": "dedushka", "ru": "дедушка", "nl": "opa", "ph": "DJE-doesj-ka", "ex": "Мой дедушка любит чай.", "exnl": "Mijn opa houdt van thee.", "cat": "Familie"},
+  {"id": "deti", "ru": "дети", "nl": "kinderen", "ph": "DJE-ti", "ex": "Мои дети дома.", "exnl": "Mijn kinderen zijn thuis.", "cat": "Familie"},
+  {"id": "roditeli", "ru": "родители", "nl": "ouders", "ph": "ra-DI-tje-li", "ex": "Мои родители живут в Роттердаме.", "exnl": "Mijn ouders wonen in Rotterdam.", "cat": "Familie"},
+  {"id": "rebenok", "ru": "ребёнок", "nl": "kind", "ph": "ri-BJO-nok", "ex": "У меня есть ребёнок.", "exnl": "Ik heb een kind.", "cat": "Familie"},
+  {"id": "tvoj", "ru": "твой", "nl": "jouw (mannelijk)", "ph": "twoj", "ex": "Это твой дом?", "exnl": "Is dit jouw huis?", "cat": "Bezit"},
+  {"id": "nash", "ru": "наш", "nl": "ons, onze (mannelijk)", "ph": "nasj", "ex": "Это наш дом.", "exnl": "Dit is ons huis.", "cat": "Bezit"},
+  {"id": "vash", "ru": "ваш", "nl": "uw, jullie (mannelijk)", "ph": "wasj", "ex": "Это ваш телефон?", "exnl": "Is dit uw telefoon?", "cat": "Bezit"},
+  {"id": "ego", "ru": "его", "nl": "zijn", "ph": "je-WO", "ex": "Это его машина.", "exnl": "Dit is zijn auto.", "cat": "Bezit"},
+  {"id": "ee", "ru": "её", "nl": "haar", "ph": "je-JO", "ex": "Это её книга.", "exnl": "Dit is haar boek.", "cat": "Bezit"},
+  {"id": "ih", "ru": "их", "nl": "hun", "ph": "ich", "ex": "Это их дом.", "exnl": "Dit is hun huis.", "cat": "Bezit"},
+ ],
+ lesson:{
+  "id":"l6",
+  "lvl":"A1",
+  "t":"Familie en bezit",
+  "goal":"Je vertelt wie er in je familie zit, zegt wat je hebt met «у меня есть» en gebruikt mijn, jouw, ons, uw, zijn, haar en hun.",
+  "v":["umenya", "doch", "muzh", "babushka", "dedushka", "deti", "roditeli", "rebenok", "tvoj", "nash", "vash", "ego", "ee", "ih"],
+  "g":"<b>Bezit met «у … есть».</b> Het Russisch heeft geen werkwoord «hebben». Je zegt letterlijk «bij mij is …»: <span class=ru>У меня есть сестра.</span> (ik heb een zus). De zaak die je hebt blijft in de gewone vorm. Zo ziet het rijtje eruit: <span class=ru>у меня, у тебя, у него, у неё, у нас, у вас, у них</span>. Na «у» krijgen его, её en их een extra <b>н</b>: <span class=ru>у него</span> (niet «у его»).<br><br><b>Mijn, jouw, ons, uw</b> passen zich aan het woord erachter aan (je kent dit al van мой/моя/моё): <span class=ru>твой дом, твоя мама, твоё окно, твои дети</span>; <span class=ru>наш дом, наша мама, наше окно, наши дети</span>; ваш werkt hetzelfde. In het meervoud is er maar één vorm voor alle geslachten: <span class=ru>мои, твои, наши, ваши</span>.<br><br><b>Zijn, haar, hun</b> veranderen nooit: <span class=ru>его машина, её машина, их машина</span>.",
+  "ex":[["У меня есть сестра и брат.", "Ik heb een zus en een broer."], ["У них есть дом и собака.", "Zij hebben een huis en een hond."], ["Это наш дом, а это их дом.", "Dit is ons huis en dat is hun huis."]],
+  "x":[
+   {"t": "mc", "q": "Wat betekent «У меня есть брат»?", "o": ["Ik heb een broer.", "Mijn broer is thuis.", "Ik ben een broer.", "Ik zie mijn broer."], "a": 0, "e": "У меня есть = ik heb. брат = broer."},
+   {"t": "fill", "q": "У ___ есть машина. (hij)", "a": ["него"], "d": ["его", "неё", "меня"], "e": "Na «у» krijgt его een н: у него."},
+   {"t": "fill", "q": "У ___ есть сестра. (zij)", "a": ["неё"], "d": ["её", "него", "них"], "e": "Na «у» krijgt её een н: у неё."},
+   {"t": "fill", "q": "У ___ есть дом. (wij)", "a": ["нас"], "d": ["вас", "них", "меня"], "e": "нас = wij/ons: у нас есть."},
+   {"t": "fill", "q": "Это ___ мама. (jouw)", "a": ["твоя"], "d": ["твой", "твоё", "твои"], "e": "мама is vrouwelijk, dus твоя."},
+   {"t": "fill", "q": "Это ___ дом. (ons)", "a": ["наш"], "d": ["наша", "наше", "наши"], "e": "дом is mannelijk, dus наш."},
+   {"t": "fill", "q": "Это ___ дети. (mijn)", "a": ["мои"], "d": ["мой", "моя", "моё"], "e": "Meervoud: мои, voor elk geslacht."},
+   {"t": "mc", "q": "Welk woord verandert nooit?", "o": ["его", "мой", "твоя", "наша"], "a": 0, "e": "его, её en их veranderen nooit.", "ru": 1},
+   {"t": "order", "q": "Zet in volgorde: Ik heb een dochter.", "w": ["У", "меня", "есть", "дочь"], "e": "У меня есть + de zaak of persoon."},
+   {"t": "order", "q": "Zet in volgorde: Dit is hun huis.", "w": ["Это", "их", "дом"], "e": "их blijft altijd hetzelfde."},
+   {"t": "type", "q": "Vertaal: Ik heb een zus.", "a": ["У меня есть сестра"], "e": "У меня есть + сестра."},
+   {"t": "type", "q": "Vertaal: dochter", "a": ["дочь"], "e": "дочь = dochter."},
+   {"t": "mc", "q": "Hoe zeg je «zijn auto»?", "o": ["его машина", "он машина", "ему машина"], "a": 0, "e": "его = zijn, en het verandert niet.", "ru": 1},
+   {"t": "mc", "q": "Wat betekent «родители»?", "o": ["ouders", "kinderen", "opa en oma", "broers en zussen"], "a": 0, "e": "родители = ouders. дети = kinderen."},
+   {"t": "mc", "q": "Welk woord is «oma»?", "o": ["бабушка", "дедушка", "дочь", "жена"], "a": 0, "e": "бабушка = oma, дедушка = opa.", "ru": 1},
+  ]
+ }
+});

@@ -1,0 +1,47 @@
+/* Week 1: Lezen, klemtoon en klanken (les l0) */
+registerWeek(1,{
+ ut:"Lees alle woorden van deze les hardop en zeg bij elk woord waar de klemtoon ligt.",
+ gdone:[],
+ fd:{},
+ words:[
+  {"id": "skolko", "ru": "сколько стоит", "nl": "hoeveel kost", "ph": "SKOL-ka STO-it", "ex": "Сколько стоит билет?", "exnl": "Hoeveel kost het kaartje?", "cat": "Reizen"},
+  {"id": "syn", "ru": "сын", "nl": "zoon", "ph": "syn", "ex": "Мой сын дома.", "exnl": "Mijn zoon is thuis.", "cat": "Uitspraak en klanken"},
+  {"id": "my", "ru": "мы", "nl": "wij", "ph": "my", "ex": "Мы дома.", "exnl": "Wij zijn thuis.", "cat": "Uitspraak en klanken"},
+  {"id": "eto", "ru": "это", "nl": "dit is", "ph": "E-ta", "ex": "Это мой друг.", "exnl": "Dit is mijn vriend.", "cat": "Uitspraak en klanken"},
+  {"id": "ekran", "ru": "экран", "nl": "scherm", "ph": "ek-RAN", "ex": "Где экран?", "exnl": "Waar is het scherm?", "cat": "Uitspraak en klanken"},
+  {"id": "eshche", "ru": "ещё", "nl": "nog", "ph": "je-SJCHO", "ex": "Ещё один чай, пожалуйста.", "exnl": "Nog een thee, alstublieft.", "cat": "Uitspraak en klanken"},
+  {"id": "vsyo", "ru": "всё", "nl": "alles", "ph": "wsjo", "ex": "Всё хорошо.", "exnl": "Alles goed.", "cat": "Uitspraak en klanken"},
+  {"id": "podyezd", "ru": "подъезд", "nl": "ingang van een flatgebouw", "ph": "pad-JEST", "ex": "Где подъезд?", "exnl": "Waar is de ingang van het flatgebouw?", "cat": "Uitspraak en klanken"},
+  {"id": "semya", "ru": "семья", "nl": "gezin", "ph": "sim-JA", "ex": "Это моя семья.", "exnl": "Dit is mijn gezin.", "cat": "Familie"},
+  {"id": "gorod", "ru": "город", "nl": "stad", "ph": "GO-rat", "ex": "Это большой город.", "exnl": "Dit is een grote stad.", "cat": "Uitspraak en klanken"},
+  {"id": "drug", "ru": "друг", "nl": "vriend", "ph": "droek", "ex": "Это мой друг.", "exnl": "Dit is mijn vriend.", "cat": "Familie"},
+  {"id": "zhena", "ru": "жена", "nl": "echtgenote", "ph": "zjy-NA", "ex": "Это моя жена.", "exnl": "Dit is mijn vrouw.", "cat": "Familie"},
+  {"id": "tchai", "ru": "чай", "nl": "thee", "ph": "tsjaj", "ex": "Один чай, пожалуйста.", "exnl": "Eén thee, alstublieft.", "cat": "Eten en drinken"},
+  {"id": "moloko", "ru": "молоко", "nl": "melk", "ph": "ma-la-KO", "ex": "Я хочу молоко.", "exnl": "Ik wil melk.", "cat": "Eten en drinken"},
+  {"id": "sobaka", "ru": "собака", "nl": "hond", "ph": "sa-BA-ka", "ex": "Это моя собака.", "exnl": "Dit is mijn hond.", "cat": "Dagelijks leven"},
+ ],
+ lesson:{
+  "id":"l0",
+  "lvl":"A1",
+  "t":"Lezen, klemtoon en klanken",
+  "goal":"Je leest Russische woorden correct voor, kent de lastige klanken en weet dat de klemtoon bij elk woord hoort.",
+  "v":["syn", "my", "eto", "ekran", "eshche", "vsyo", "podyezd", "semya", "gorod", "drug", "zhena", "tchai", "moloko", "sobaka"],
+  "g":"<b>Klemtoon:</b> elk Russisch woord met meer dan een lettergreep heeft een beklemtoonde klinker, en die kan overal liggen: <span class=ru>соба́ка</span> (tweede lettergreep), <span class=ru>го́род</span> (eerste). Leer de klemtoon altijd mee met het woord. In deze app staat die op de klinker en in hoofdletters in de uitspraak.<br><br><b>Klinkerreductie:</b> een onbeklemtoonde <b>о</b> klinkt als <b>а</b> (<span class=ru>молоко́</span> = ma-la-KO). De beklemtoonde klinker klinkt vol, de andere worden korter en vager.<br><br><b>Klanken die je goed moet kennen:</b><ul><li><b>ы</b> is een eigen klank, een diepe i (<span class=ru>сын</span>, <span class=ru>мы</span>).</li><li><b>э</b> is een korte e zoals in bed, <b>е</b> klinkt als «je» (<span class=ru>это</span> tegenover <span class=ru>семья</span>).</li><li><b>ё</b> klinkt als «jo» en is altijd beklemtoond (<span class=ru>всё</span>, <span class=ru>ещё</span>).</li><li><b>ь</b> maakt de medeklinker ervoor zacht, <b>ъ</b> scheidt een voorvoegsel van een «j»-klinker (<span class=ru>подъезд</span>).</li><li>Aan het eind van een woord worden stemhebbende medeklinkers stemloos: <span class=ru>друг</span> klinkt als «droek».</li></ul><b>Verschillen met het Oekraïens</b> (alleen ter info, in de oefeningen komt Oekraïens niet voor): de Russische <b>г</b> is een harde «g» (Oekraïens: een zachte «h», de harde g is daar ґ). Russisch <b>и</b> lijkt op Oekraïens <b>і</b>, en Russisch <b>ы</b> ligt dicht bij Oekraïens <b>и</b>. Russisch <b>э</b> lijkt op Oekraïens <b>е</b>. Het Russisch kent geen <b>ї</b>, <b>є</b> of apostrof, en de onbeklemtoonde <b>о</b> wordt hier wel verzwakt tot «a», in het Oekraïens niet.",
+  "ex":[["Это мой друг.", "Dit is mijn vriend."], ["Мы дома.", "Wij zijn thuis."], ["Где экран?", "Waar is het scherm?"]],
+  "x":[
+   {"t": "mc", "q": "Welk woord bevat de klank «ы»?", "o": ["сын", "семья", "город", "друг"], "a": 0, "e": "сын (zoon) heeft de ы, een diepe i.", "ru": 1},
+   {"t": "mc", "q": "Wat is het verschil tussen «е» en «э»?", "o": ["«е» klinkt als «je», «э» als een korte e", "«е» is stil, «э» klinkt als «ie»", "Er is geen verschil"], "a": 0, "e": "это begint met een korte e, е klinkt als je."},
+   {"t": "mc", "q": "Hoe klinkt «ё»?", "o": ["«jo» en altijd beklemtoond", "«e» zonder klemtoon", "«joe»"], "a": 0, "e": "ё = jo en draagt altijd de klemtoon, zoals in всё."},
+   {"t": "mc", "q": "Hoe klinkt de laatste letter van «друг»?", "o": ["als een «k»", "als een «g»", "als een «ch»"], "a": 0, "e": "Aan het woordeinde wordt г stemloos: droek."},
+   {"t": "mc", "q": "Hoe wordt de eerste «о» in «молоко» uitgesproken?", "o": ["als «a» (klinkerreductie)", "als «oe»", "als een lange «o»"], "a": 0, "e": "Onbeklemtoonde о klinkt als a: ma-la-KO."},
+   {"t": "mc", "q": "Waar ligt de klemtoon in «собака»?", "o": ["op de tweede lettergreep (sa-BA-ka)", "op de eerste lettergreep", "op de laatste lettergreep"], "a": 0, "e": "соба́ка: tweede lettergreep."},
+   {"t": "mc", "q": "Wat doet het zachtheidsteken «ь»?", "o": ["Het maakt de medeklinker ervoor zacht", "Het maakt de klinker lang", "Het betekent dat het een vraag is"], "a": 0, "e": "ь is zelf stil, maar verzacht de medeklinker, zoals in семья."},
+   {"t": "type", "q": "Vertaal: wij", "a": ["мы"], "e": "мы = wij (met de ы)."},
+   {"t": "type", "q": "Vertaal: Dit is mijn vriend.", "a": ["Это мой друг"], "e": "Это + mijn + vriend."},
+   {"t": "order", "q": "Zet in volgorde: Dit is mijn gezin.", "w": ["Это", "моя", "семья"], "e": "семья is vrouwelijk, dus моя."},
+   {"t": "fill", "q": "___ дома. (wij)", "a": ["Мы"], "d": ["Я", "Ты", "Он"], "e": "Мы = wij."},
+   {"t": "type", "q": "Vertaal: thee", "a": ["чай"], "e": "чай klinkt als tsjaj."},
+   {"t": "order", "q": "Zet in volgorde: Waar is het scherm?", "w": ["Где", "экран"], "e": "Где + onderwerp."},
+  ]
+ }
+});

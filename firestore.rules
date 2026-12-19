@@ -1,0 +1,37 @@
+rules_version = '2';
+
+// Regels voor Cloud Firestore. Plak dit VOLLEDIG in Firebase-console > Firestore Database > Regels > Publiceren.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Een geldig document heeft precies twee velden: json (tekst, niet te groot) en u (getal).
+    function validDoc() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['json', 'u'])
+          && d.keys().hasAll(['json', 'u'])
+          && d.json is string
+          && d.json.size() < 400000
+          && d.u is number;
+    }
+
+    // Voortgang: progress/<herstelcode van 20 tekens>
+    match /progress/{code} {
+      // Alleen één document ophalen mag (get), nooit een lijst van alle codes (list).
+      allow get: if request.auth != null && code.size() == 20;
+      allow create, update: if request.auth != null && code.size() == 20 && validDoc();
+      allow list, delete: if false;
+
+      // Back-ups bij een conflict: alleen toevoegen en ophalen, nooit wijzigen of wissen.
+      match /backups/{id} {
+        allow get: if request.auth != null && code.size() == 20;
+        allow create: if request.auth != null && code.size() == 20 && validDoc();
+        allow list, update, delete: if false;
+      }
+    }
+
+    // Al het andere is dicht.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

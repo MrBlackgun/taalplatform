@@ -1,0 +1,47 @@
+/* Week 8: Eten en drinken bestellen (les l8) */
+registerWeek(8,{
+ ut:"Bestel in een café een soep en een koffie en vraag om de rekening.",
+ gdone:["Naamvallen"],
+ fd:{},
+ words:[
+  {"id": "hochu", "ru": "хочу", "nl": "ik wil", "ph": "cha-TSJOE", "ex": "Я хочу кофе.", "exnl": "Ik wil koffie.", "cat": "Eten en drinken"},
+  {"id": "hotite", "ru": "хотите", "nl": "u wilt, jullie willen", "ph": "cha-TI-tje", "ex": "Вы хотите чай или кофе?", "exnl": "Wilt u thee of koffie?", "cat": "Eten en drinken"},
+  {"id": "hleb", "ru": "хлеб", "nl": "brood", "ph": "chljep", "ex": "Я хочу хлеб.", "exnl": "Ik wil brood.", "cat": "Eten en drinken"},
+  {"id": "sup", "ru": "суп", "nl": "soep", "ph": "soep", "ex": "Я хочу суп.", "exnl": "Ik wil soep.", "cat": "Eten en drinken"},
+  {"id": "myaso", "ru": "мясо", "nl": "vlees", "ph": "MJA-sa", "ex": "Это мясо и рыба.", "exnl": "Dit is vlees en vis.", "cat": "Eten en drinken"},
+  {"id": "ryba", "ru": "рыба", "nl": "vis", "ph": "RY-ba", "ex": "Я хочу рыбу.", "exnl": "Ik wil vis.", "cat": "Eten en drinken"},
+  {"id": "syr", "ru": "сыр", "nl": "kaas", "ph": "syr", "ex": "Я хочу сыр.", "exnl": "Ik wil kaas.", "cat": "Eten en drinken"},
+  {"id": "sok", "ru": "сок", "nl": "sap", "ph": "sok", "ex": "Я хочу сок.", "exnl": "Ik wil sap.", "cat": "Eten en drinken"},
+  {"id": "menyu", "ru": "меню", "nl": "menu", "ph": "mi-NJOE", "ex": "Можно меню, пожалуйста?", "exnl": "Mag ik het menu, alstublieft?", "cat": "Eten en drinken"},
+  {"id": "schet", "ru": "счёт", "nl": "rekening", "ph": "sjtsjot", "ex": "Можно счёт, пожалуйста?", "exnl": "Mag ik de rekening, alstublieft?", "cat": "Eten en drinken"},
+  {"id": "kafe", "ru": "кафе", "nl": "café", "ph": "ka-FE", "ex": "Где кафе?", "exnl": "Waar is het café?", "cat": "Eten en drinken"},
+  {"id": "vkusno", "ru": "вкусно", "nl": "lekker", "ph": "FKOES-na", "ex": "Очень вкусно!", "exnl": "Heel lekker!", "cat": "Eten en drinken"},
+  {"id": "zavtrak", "ru": "завтрак", "nl": "ontbijt", "ph": "ZAF-trak", "ex": "Я хочу завтрак.", "exnl": "Ik wil ontbijt.", "cat": "Eten en drinken"},
+  {"id": "uzhin", "ru": "ужин", "nl": "avondeten", "ph": "OE-zjin", "ex": "Ужин в субботу.", "exnl": "Avondeten op zaterdag.", "cat": "Eten en drinken"},
+ ],
+ lesson:{
+  "id":"l8",
+  "lvl":"A1",
+  "t":"Eten en drinken bestellen",
+  "goal":"Je bestelt eten en drinken met «Я хочу …», vraagt om het menu en de rekening en gebruikt de vorm voor het voorwerp (accusatief).",
+  "v":["hochu", "hotite", "hleb", "sup", "myaso", "ryba", "syr", "sok", "menyu", "schet", "kafe", "vkusno", "zavtrak", "uzhin"],
+  "g":"<b>Het voorwerp (accusatief).</b> Wat je wilt, heeft een eigen vorm: de accusatief. Gelukkig verandert er in het enkelvoud weinig:<ul><li>vrouwelijk op <b>-а</b> wordt <b>-у</b>: <span class=ru>вода → воду, рыба → рыбу</span></li><li>vrouwelijk op <b>-я</b> wordt <b>-ю</b></li><li>mannelijk (zaken) en onzijdig blijven gelijk: <span class=ru>хлеб, суп, сыр, сок, чай, кофе, молоко, мясо</span></li></ul><span class=ru>Я хочу воду.</span> (ik wil water), <span class=ru>Я хочу суп.</span> (ik wil soep).<br><br><b>Willen:</b> <span class=ru>я хочу</span> (ik wil), beleefd tegen een ober of verkoper: <span class=ru>Что вы хотите?</span> (wat wilt u?).<br><b>Bestellen:</b> <span class=ru>Можно меню, пожалуйста?</span> en <span class=ru>Можно счёт, пожалуйста?</span> Dit ken je al van <span class=ru>Можно картой?</span>",
+  "ex":[["Я хочу воду и хлеб.", "Ik wil water en brood."], ["Что вы хотите? Я хочу суп и рыбу.", "Wat wilt u? Ik wil soep en vis."], ["Можно меню, пожалуйста?", "Mag ik het menu, alstublieft?"]],
+  "x":[
+   {"t": "fill", "q": "Я хочу ___ . (вода)", "a": ["воду"], "d": ["вода", "водой", "воде"], "e": "вода eindigt op -а, in de accusatief wordt dat -у: воду."},
+   {"t": "fill", "q": "Я хочу ___ . (рыба)", "a": ["рыбу"], "d": ["рыба", "рыбой", "рыбе"], "e": "рыба → рыбу."},
+   {"t": "mc", "q": "Welke zin klopt?", "o": ["Я хочу суп.", "Я хочу супу.", "Я хочу супом."], "a": 0, "e": "суп is mannelijk en zonder leven: de vorm blijft gelijk.", "ru": 1},
+   {"t": "mc", "q": "Welke zin klopt?", "o": ["Я хочу воду.", "Я хочу вода.", "Я хочу водой."], "a": 0, "e": "Vrouwelijk -а wordt -у.", "ru": 1},
+   {"t": "order", "q": "Zet in volgorde: Ik wil koffie.", "w": ["Я", "хочу", "кофе"], "e": "кофе verandert niet."},
+   {"t": "order", "q": "Zet in volgorde: Ik wil vis.", "w": ["Я", "хочу", "рыбу"], "e": "рыба → рыбу."},
+   {"t": "order", "q": "Zet in volgorde: Mag ik de rekening, alstublieft?", "w": ["Можно", "счёт", "пожалуйста"], "e": "Можно + wat je wilt."},
+   {"t": "type", "q": "Vertaal: Ik wil water.", "a": ["Я хочу воду"], "e": "вода → воду."},
+   {"t": "type", "q": "Vertaal: lekker", "a": ["вкусно"], "e": "вкусно = lekker."},
+   {"t": "type", "q": "Vertaal: brood", "a": ["хлеб"], "e": "хлеб = brood."},
+   {"t": "mc", "q": "Wat is «хлеб»?", "o": ["brood", "kaas", "vlees", "soep"], "a": 0, "e": "хлеб = brood. сыр = kaas."},
+   {"t": "mc", "q": "Wat betekent «Что вы хотите?»", "o": ["Wat wilt u?", "Wat is dit?", "Waar is het?", "Hoe heet u?"], "a": 0, "e": "хотите = u wilt."},
+   {"t": "mc", "q": "Hoe zeg je «ik wil vis»?", "o": ["Я хочу рыбу", "Я хочу рыба", "Я хочу рыбой"], "a": 0, "e": "рыба → рыбу.", "ru": 1},
+   {"t": "mc", "q": "Wat is «ужин»?", "o": ["avondeten", "ontbijt", "rekening", "menu"], "a": 0, "e": "ужин = avondeten, завтрак = ontbijt."},
+  ]
+ }
+});

@@ -1,0 +1,45 @@
+/* Week 5: Getallen, dagen en betalen (les l4) */
+registerWeek(5,{
+ ut:"Bestel een koffie en vraag of je met kaart kunt betalen.",
+ gdone:[],
+ fd:{"понедельник": ["вторник", "среда", "пятница"]},
+ words:[
+  {"id": "odin", "ru": "один", "nl": "een", "ph": "a-DIN", "ex": "Один кофе, пожалуйста.", "exnl": "Eén koffie, alstublieft.", "cat": "Getallen en tijd"},
+  {"id": "dva", "ru": "два", "nl": "twee", "ph": "dwa", "ex": "У меня два брата.", "exnl": "Ik heb twee broers.", "cat": "Getallen en tijd"},
+  {"id": "tri", "ru": "три", "nl": "drie", "ph": "tri", "ex": "Мне нужно три дня.", "exnl": "Ik heb drie dagen nodig.", "cat": "Getallen en tijd"},
+  {"id": "pyat", "ru": "пять", "nl": "vijf", "ph": "pjat", "ex": "Пять минут, пожалуйста.", "exnl": "Vijf minuten, alstublieft.", "cat": "Getallen en tijd"},
+  {"id": "desyat", "ru": "десять", "nl": "tien", "ph": "DJE-sjat", "ex": "Это стоит десять евро.", "exnl": "Dit kost tien euro.", "cat": "Getallen en tijd"},
+  {"id": "sto", "ru": "сто", "nl": "honderd", "ph": "sto", "ex": "Это стоит сто евро.", "exnl": "Dit kost honderd euro.", "cat": "Getallen en tijd"},
+  {"id": "den", "ru": "день", "nl": "dag", "ph": "djen", "ex": "Хорошего дня!", "exnl": "Fijne dag!", "cat": "Getallen en tijd"},
+  {"id": "pondel", "ru": "понедельник", "nl": "maandag", "ph": "pa-ni-DJEL-nik", "ex": "В понедельник я работаю.", "exnl": "Op maandag werk ik.", "cat": "Getallen en tijd"},
+  {"id": "subbota", "ru": "суббота", "nl": "zaterdag", "ph": "soe-BO-ta", "ex": "В субботу я дома.", "exnl": "Op zaterdag ben ik thuis.", "cat": "Getallen en tijd"},
+  {"id": "segodnya", "ru": "сегодня", "nl": "vandaag", "ph": "si-VOD-nja", "ex": "Сегодня я работаю.", "exnl": "Vandaag werk ik.", "cat": "Getallen en tijd"},
+  {"id": "zavtra", "ru": "завтра", "nl": "morgen", "ph": "ZAF-tra", "ex": "Завтра я не работаю.", "exnl": "Morgen werk ik niet.", "cat": "Getallen en tijd"},
+  {"id": "mesyac", "ru": "месяц", "nl": "maand", "ph": "MJE-sjets", "ex": "Это стоит сто евро в месяц.", "exnl": "Dit kost honderd euro per maand.", "cat": "Getallen en tijd"},
+  {"id": "god", "ru": "год", "nl": "jaar", "ph": "got", "ex": "В году двенадцать месяцев.", "exnl": "Een jaar heeft twaalf maanden.", "cat": "Getallen en tijd"},
+  {"id": "nalich", "ru": "наличные", "nl": "contant geld", "ph": "na-LI-tsjnyje", "ex": "Я плачу наличными.", "exnl": "Ik betaal contant.", "cat": "Betalen"},
+  {"id": "karta", "ru": "карта", "nl": "pinpas, kaart", "ph": "KAR-ta", "ex": "Можно картой?", "exnl": "Kan ik met kaart betalen?", "cat": "Betalen"},
+  {"id": "kvit", "ru": "чек", "nl": "bonnetje", "ph": "tsjek", "ex": "Можно чек, пожалуйста?", "exnl": "Mag ik een bonnetje, alstublieft?", "cat": "Betalen"},
+  {"id": "platit", "ru": "платить", "nl": "betalen", "ph": "pla-TIET", "ex": "Вы будете платить картой?", "exnl": "Gaat u met kaart betalen?", "cat": "Betalen"},
+ ],
+ lesson:{
+  "id":"l4",
+  "lvl":"A1",
+  "t":"Getallen, dagen en betalen",
+  "goal":"Je telt tot 10 en noemt 100, zegt een paar dagen, maand en jaar, en kunt betalen.",
+  "v":["odin", "dva", "tri", "pyat", "desyat", "sto", "den", "pondel", "subbota", "segodnya", "zavtra", "mesyac", "god", "nalich", "karta", "kvit", "platit"],
+  "g":"<b>Getallen 1 tot 10:</b> <span class=ru>один, два, три, четыре, пять, шесть, семь, восемь, девять, десять</span>. <b>Dagen:</b> <span class=ru>понедельник, вторник, среда, четверг, пятница, суббота, воскресенье</span>. Voor \"op\" een dag gebruik je <b>в</b>: <span class=ru>в понедельник, в субботу</span> (bij среда en пятница: в среду, в пятницу). <b>Betalen:</b> <span class=ru>Можно картой?</span> (kan het met kaart) en <span class=ru>Я плачу наличными</span> (ik betaal contant). Let op: na getallen verandert het zelfstandig naamwoord (два евро, пять евро). Dat leer je later bij de genitief.",
+  "ex":[["Сколько стоит? Сто евро.", "Hoeveel kost het? Honderd euro."], ["Можно картой?", "Kan ik met kaart betalen?"], ["В понедельник я работаю.", "Op maandag werk ik."]],
+  "x":[
+   {"t": "mc", "q": "Wat is «пять»?", "o": ["vier", "vijf", "tien", "twee"], "a": 1, "e": "пять = vijf. десять = tien."},
+   {"t": "type", "q": "Vertaal: honderd", "a": ["сто"], "e": "сто = honderd."},
+   {"t": "type", "q": "Vertaal: Kan ik met kaart betalen?", "a": ["Можно картой"], "e": "Можно картой? = kan het met kaart?"},
+   {"t": "fill", "q": "В ___ я работаю. (maandag)", "a": ["понедельник"], "e": "в + dag = op die dag."},
+   {"t": "order", "q": "Zet in volgorde: Morgen werk ik niet.", "w": ["Завтра", "я", "не", "работаю"], "e": "не staat voor het werkwoord."},
+   {"t": "mc", "q": "Wat betekent «Можно чек, пожалуйста?»", "o": ["Mag ik een bonnetje, alstublieft?", "Mag ik de kaart?", "Hoeveel kost het?"], "a": 0, "e": "чек = bonnetje."},
+   {"t": "order", "q": "Zet in volgorde: Ik betaal contant.", "w": ["Я", "плачу", "наличными"], "e": "наличными = met contant geld."},
+   {"t": "mc", "q": "Welke dag is «суббота»?", "o": ["vrijdag", "zaterdag", "zondag", "maandag"], "a": 1, "e": "суббота = zaterdag."},
+   {"t": "type", "q": "Vertaal: vandaag", "a": ["сегодня"], "e": "сегодня = vandaag."},
+  ]
+ }
+});

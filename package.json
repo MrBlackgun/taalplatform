@@ -1,0 +1,18 @@
+{
+  "name": "taalplatform",
+  "version": "0.3.1",
+  "private": true,
+  "description": "Russisch leren, A1 naar B1 (PWA met Firestore-synchronisatie)",
+  "scripts": {
+    "build": "esbuild src/firebase-entry.js --bundle --minify --format=iife --target=es2020 --legal-comments=none --outfile=vendor/firebase.js",
+    "check": "node tools/check.mjs",
+    "texts": "node tools/make-texts.mjs",
+    "preview": "node tools/make-preview.mjs"
+  },
+  "dependencies": {
+    "firebase": "13.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

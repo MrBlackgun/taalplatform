@@ -1,0 +1,27 @@
+/* A1-plan: titel en onderwerp per week (de les zelf staat in week-NN.js) */
+REG.plan=[
+ ["Lezen, klemtoon en klanken", "Verschillen met Oekraïens: ы, э, ё, г en и. Klinkerreductie."],
+ ["Begroeten en jezelf voorstellen", "ты en вы, меня зовут"],
+ ["Werkwoorden: tegenwoordige tijd (1)", "-ать, я/ты/он/мы/вы/они"],
+ ["Zelfstandige naamwoorden en это", "geslacht: m, v, o"],
+ ["Getallen, dagen en tijd", "0 tot 100, klok, weekdagen"],
+ ["Familie en bezit", "у меня есть, мой/моя/моё"],
+ ["Ontkenning en vragen", "не, нет, кто, что, где, когда"],
+ ["Eten en drinken bestellen", "accusatief enkelvoud, хочу"],
+ ["Werk en beroepen", "instrumentalis, я работаю"],
+ ["Boodschappen en prijzen", "сколько стоит, getallen tot 1000"],
+ ["Richting vragen en plaatsen", "prepositief: в, на"],
+ ["Herhaling en toets 1", "weken 1 tot 11"],
+ ["Dagindeling en gewoontes", "werkwoorden 2e vervoeging"],
+ ["Verleden tijd", "-л, -ла, -ло, -ли"],
+ ["Meervoud", "-ы/-и, uitzonderingen"],
+ ["Bijvoeglijke naamwoorden", "overeenkomst in geslacht"],
+ ["Reizen en vervoer", "идти en ехать"],
+ ["Toekomende tijd", "буду + infinitief"],
+ ["Gezondheid en weer", "dativus bij gevoelens"],
+ ["Lada Niva: techniek", "onderdelen en storingen"],
+ ["Genitivus: у меня нет", "afwezigheid, hoeveelheden"],
+ ["Willen, kunnen, moeten", "хотеть, мочь, надо"],
+ ["Gesprekken en rollenspellen", "zelf antwoorden formuleren"],
+ ["A1-eindtoets en herhaling", "alle onderwerpen"]
+];

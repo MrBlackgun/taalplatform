@@ -1,0 +1,45 @@
+/* Week 4: Zelfstandige naamwoorden en это (les l5) */
+registerWeek(4,{
+ ut:"Stel drie dingen of personen voor met «Это мой / моя / моё …».",
+ gdone:["Geslacht"],
+ fd:{},
+ words:[
+  {"id": "voda", "ru": "вода", "nl": "water", "ph": "wa-DA", "ex": "Я хочу воду.", "exnl": "Ik wil water.", "cat": "Eten en drinken"},
+  {"id": "kofe", "ru": "кофе", "nl": "koffie (mannelijk)", "ph": "KO-fje", "ex": "Я люблю кофе.", "exnl": "Ik hou van koffie.", "cat": "Eten en drinken"},
+  {"id": "maslo", "ru": "масло", "nl": "olie", "ph": "MAS-la", "ex": "Нужно поменять масло.", "exnl": "De olie moet ververst worden.", "cat": "Autotechniek"},
+  {"id": "dom", "ru": "дом", "nl": "huis", "ph": "dom", "ex": "Это мой дом.", "exnl": "Dit is mijn huis.", "cat": "Dagelijks leven"},
+  {"id": "stol", "ru": "стол", "nl": "tafel", "ph": "stol", "ex": "Это большой стол.", "exnl": "Dit is een grote tafel.", "cat": "Dagelijks leven"},
+  {"id": "telefon", "ru": "телефон", "nl": "telefoon", "ph": "ti-li-FON", "ex": "Это мой телефон.", "exnl": "Dit is mijn telefoon.", "cat": "Dagelijks leven"},
+  {"id": "brat", "ru": "брат", "nl": "broer", "ph": "brat", "ex": "Это мой брат.", "exnl": "Dit is mijn broer.", "cat": "Familie"},
+  {"id": "mashina", "ru": "машина", "nl": "auto", "ph": "ma-SJI-na", "ex": "Это моя машина.", "exnl": "Dit is mijn auto.", "cat": "Dagelijks leven"},
+  {"id": "kniga", "ru": "книга", "nl": "boek", "ph": "KNI-ga", "ex": "Это моя книга.", "exnl": "Dit is mijn boek.", "cat": "Dagelijks leven"},
+  {"id": "sestra", "ru": "сестра", "nl": "zus", "ph": "sis-TRA", "ex": "Это моя сестра.", "exnl": "Dit is mijn zus.", "cat": "Familie"},
+  {"id": "okno", "ru": "окно", "nl": "raam", "ph": "ak-NO", "ex": "Это моё окно.", "exnl": "Dit is mijn raam.", "cat": "Dagelijks leven"},
+  {"id": "mesto", "ru": "место", "nl": "plaats, plek", "ph": "MJES-ta", "ex": "Это моё место.", "exnl": "Dit is mijn plek.", "cat": "Dagelijks leven"},
+ ],
+ lesson:{
+  "id":"l5",
+  "lvl":"A1",
+  "t":"Zelfstandige naamwoorden en это",
+  "goal":"Je herkent het geslacht van een zelfstandig naamwoord en stelt dingen en personen voor met «Это мой …».",
+  "v":["dom", "stol", "telefon", "brat", "mashina", "kniga", "sestra", "okno", "mesto", "voda", "kofe", "maslo"],
+  "g":"<b>Geslacht:</b> elk zelfstandig naamwoord is mannelijk, vrouwelijk of onzijdig. In het enkelvoud zie je dat meestal aan het eind van het woord:<ul><li>medeklinker: mannelijk, zoals <span class=ru>дом, стол, брат</span></li><li>а of я: vrouwelijk, zoals <span class=ru>машина, книга, сестра</span></li><li>о of е: onzijdig, zoals <span class=ru>окно, место, масло</span></li></ul>Woorden op <b>ь</b> zijn mannelijk of vrouwelijk, en dat leer je per woord (<span class=ru>двигатель</span> is mannelijk). Een uitzondering is <span class=ru>кофе</span>: mannelijk.<br><br><b>Это + zelfstandig naamwoord</b> betekent «dit is…»: <span class=ru>Это дом.</span><br><b>Mijn</b> past zich aan het geslacht aan: <span class=ru>мой</span> (mannelijk), <span class=ru>моя</span> (vrouwelijk), <span class=ru>моё</span> (onzijdig): <span class=ru>мой дом, моя машина, моё окно</span>.<br><br>Er zijn <b>geen lidwoorden</b> (de, het, een): <span class=ru>дом</span> betekent huis, het huis en een huis.",
+  "ex":[["Это мой дом.", "Dit is mijn huis."], ["Это моя машина.", "Dit is mijn auto."], ["Это моё окно.", "Dit is mijn raam."]],
+  "x":[
+   {"t": "mc", "q": "Welk geslacht heeft «стол»?", "o": ["mannelijk", "vrouwelijk", "onzijdig"], "a": 0, "e": "Eindigt op een medeklinker, dus mannelijk."},
+   {"t": "mc", "q": "Welk geslacht heeft «книга»?", "o": ["mannelijk", "vrouwelijk", "onzijdig"], "a": 1, "e": "Eindigt op -а, dus vrouwelijk."},
+   {"t": "mc", "q": "Welk geslacht heeft «окно»?", "o": ["mannelijk", "vrouwelijk", "onzijdig"], "a": 2, "e": "Eindigt op -о, dus onzijdig."},
+   {"t": "mc", "q": "Welk woord is mannelijk?", "o": ["дом", "сестра", "место", "книга"], "a": 0, "e": "дом eindigt op een medeklinker.", "ru": 1},
+   {"t": "fill", "q": "Это ___ дом. (mijn)", "a": ["мой"], "d": ["моя", "моё", "мои"], "e": "дом is mannelijk, dus мой."},
+   {"t": "fill", "q": "Это ___ машина. (mijn)", "a": ["моя"], "d": ["мой", "моё", "мои"], "e": "машина is vrouwelijk, dus моя."},
+   {"t": "fill", "q": "Это ___ окно. (mijn)", "a": ["моё"], "d": ["мой", "моя", "мои"], "e": "окно is onzijdig, dus моё."},
+   {"t": "order", "q": "Zet in volgorde: Dit is mijn broer.", "w": ["Это", "мой", "брат"], "e": "брат is mannelijk: мой."},
+   {"t": "order", "q": "Zet in volgorde: Dit is mijn zus.", "w": ["Это", "моя", "сестра"], "e": "сестра is vrouwelijk: моя."},
+   {"t": "type", "q": "Vertaal: Dit is mijn telefoon.", "a": ["Это мой телефон"], "e": "телефон is mannelijk: мой."},
+   {"t": "mc", "q": "Hoe zeg je «mijn boek»?", "o": ["моя книга", "мой книга", "моё книга"], "a": 0, "e": "книга is vrouwelijk.", "ru": 1},
+   {"t": "type", "q": "Vertaal: raam", "a": ["окно"], "e": "окно = raam (onzijdig)."},
+   {"t": "mc", "q": "Wat betekent «Это моё место»?", "o": ["Dit is mijn plek.", "Dit is mijn huis.", "Dit is mijn zus."], "a": 0, "e": "место = plaats, plek."},
+   {"t": "mc", "q": "Bestaan er lidwoorden (de, het, een) in het Russisch?", "o": ["Nee, die bestaan niet", "Ja, net als in het Nederlands"], "a": 0, "e": "Het Russisch heeft geen lidwoorden."},
+  ]
+ }
+});

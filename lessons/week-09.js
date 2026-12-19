@@ -1,0 +1,48 @@
+/* Week 9: Werk en beroepen (les l9) */
+registerWeek(9,{
+ ut:"Vertel in twee zinnen wat je werk is en waar je werkt.",
+ gdone:[],
+ fd:{},
+ words:[
+  {"id": "inzhener", "ru": "инженер", "nl": "ingenieur", "ph": "in-zje-NJER", "ex": "Он инженер.", "exnl": "Hij is ingenieur.", "cat": "Werk"},
+  {"id": "mehanik", "ru": "механик", "nl": "monteur", "ph": "mi-CHA-nik", "ex": "Мой брат работает механиком.", "exnl": "Mijn broer werkt als monteur.", "cat": "Werk"},
+  {"id": "voditel", "ru": "водитель", "nl": "chauffeur", "ph": "wa-DI-tjel", "ex": "Она работает водителем.", "exnl": "Zij werkt als chauffeur.", "cat": "Werk"},
+  {"id": "vrach", "ru": "врач", "nl": "arts", "ph": "wratsj", "ex": "Моя сестра врач.", "exnl": "Mijn zus is arts.", "cat": "Werk"},
+  {"id": "uchitel", "ru": "учитель", "nl": "leraar", "ph": "oe-TSJI-tjel", "ex": "Мой папа работает учителем.", "exnl": "Mijn vader werkt als leraar.", "cat": "Werk"},
+  {"id": "student", "ru": "студент", "nl": "student", "ph": "stoe-DJENT", "ex": "Мой сын студент.", "exnl": "Mijn zoon is student.", "cat": "Werk"},
+  {"id": "programmist", "ru": "программист", "nl": "programmeur", "ph": "pra-gra-MIST", "ex": "Мой друг работает программистом.", "exnl": "Mijn vriend werkt als programmeur.", "cat": "Werk"},
+  {"id": "nachalnik", "ru": "начальник", "nl": "baas", "ph": "na-TSJAL-nik", "ex": "Мой начальник в офисе.", "exnl": "Mijn baas is op kantoor.", "cat": "Werk"},
+  {"id": "kollega", "ru": "коллега", "nl": "collega", "ph": "ka-LJE-ga", "ex": "Это мой коллега Иван.", "exnl": "Dit is mijn collega Ivan.", "cat": "Werk"},
+  {"id": "proekt", "ru": "проект", "nl": "project", "ph": "pra-JEKT", "ex": "У меня есть проект.", "exnl": "Ik heb een project.", "cat": "Werk"},
+  {"id": "tchertezh", "ru": "чертёж", "nl": "tekening", "ph": "tsjir-TJOSJ", "ex": "Это мой чертёж.", "exnl": "Dit is mijn tekening.", "cat": "Werk"},
+  {"id": "zavod", "ru": "завод", "nl": "fabriek", "ph": "za-WOT", "ex": "Мы работаем на заводе.", "exnl": "Wij werken in een fabriek.", "cat": "Werk"},
+  {"id": "ofis", "ru": "офис", "nl": "kantoor", "ph": "O-fis", "ex": "Мой офис в Роттердаме.", "exnl": "Mijn kantoor is in Rotterdam.", "cat": "Werk"},
+  {"id": "kem", "ru": "кем", "nl": "als wat", "ph": "kjem", "ex": "Кем вы работаете?", "exnl": "Als wat werkt u?", "cat": "Werk"},
+ ],
+ lesson:{
+  "id":"l9",
+  "lvl":"A1",
+  "t":"Werk en beroepen",
+  "goal":"Je zegt wat je beroep is en als wat je werkt, en vraagt dat aan een ander met «Кем вы работаете?».",
+  "v":["inzhener", "mehanik", "voditel", "vrach", "uchitel", "student", "programmist", "nachalnik", "kollega", "proekt", "tchertezh", "zavod", "ofis", "kem"],
+  "g":"<b>Je beroep noemen:</b> zonder werkwoord blijft het woord gewoon staan: <span class=ru>Я инженер.</span> (ik ben ingenieur).<br><br><b>Als wat je werkt:</b> na <span class=ru>работать</span> staat het beroep in de <b>instrumentalis</b> (het antwoord op «als wat?»): <span class=ru>Я работаю инженером.</span><ul><li>mannelijk op een medeklinker: <b>-ом</b>: <span class=ru>инженер → инженером, механик → механиком, студент → студентом</span></li><li>mannelijk op <b>-ь</b>: <b>-ем</b>: <span class=ru>водитель → водителем, учитель → учителем</span></li><li>врач krijgt <b>-ом</b> met de klemtoon op de uitgang: <span class=ru>врачом</span></li><li>vrouwelijk op -а: <b>-ой</b>: <span class=ru>коллега → коллегой</span> (коллега kan een man of vrouw zijn)</li></ul><b>De vraag:</b> <span class=ru>кто</span> wordt <span class=ru>кем</span>: <span class=ru>Кем вы работаете?</span><br><br><b>Waar:</b> leer <span class=ru>на заводе</span> (in de fabriek) en <span class=ru>в офисе</span> (op kantoor) nu als vaste zinnen. De regel erachter volgt in week 11.",
+  "ex":[["Кем вы работаете? Я работаю инженером.", "Als wat werkt u? Ik werk als ingenieur."], ["Мой брат работает механиком на заводе.", "Mijn broer werkt als monteur in een fabriek."], ["Моя сестра врач, а муж учитель.", "Mijn zus is arts en mijn man is leraar."]],
+  "x":[
+   {"t": "fill", "q": "Я работаю ___ . (инженер)", "a": ["инженером"], "d": ["инженер", "инженера", "инженеру"], "e": "Mannelijk op een medeklinker: -ом."},
+   {"t": "fill", "q": "Он работает ___ . (механик)", "a": ["механиком"], "d": ["механик", "механика", "механику"], "e": "механик → механиком."},
+   {"t": "fill", "q": "Она работает ___ . (водитель)", "a": ["водителем"], "d": ["водитель", "водителя", "водителю"], "e": "Op -ь krijg je -ем: водителем."},
+   {"t": "fill", "q": "Мой друг работает ___ . (программист)", "a": ["программистом"], "d": ["программист", "программиста", "программисту"], "e": "программист → программистом."},
+   {"t": "fill", "q": "Кем вы ___ ? (werken)", "a": ["работаете"], "d": ["работаю", "работаем", "работают"], "e": "вы → работаете."},
+   {"t": "mc", "q": "Welke zin klopt?", "o": ["Я работаю инженером.", "Я работаю инженер.", "Я работаю инженера."], "a": 0, "e": "Na работать staat het beroep in de instrumentalis.", "ru": 1},
+   {"t": "mc", "q": "Welke uitgang krijgt «инженер» na «работаю»?", "o": ["-ом", "-ой", "-у", "-а"], "a": 0, "e": "Mannelijk op een medeklinker: -ом."},
+   {"t": "mc", "q": "Welke vorm gebruik je bij «Я … инженер» zonder werkwoord?", "o": ["Gewone vorm: Я инженер", "Instrumentalis: Я инженером"], "a": 0, "e": "Zonder werkwoord blijft het woord staan."},
+   {"t": "type", "q": "Vertaal: Ik ben student.", "a": ["Я студент"], "e": "Geen werkwoord nodig."},
+   {"t": "type", "q": "Vertaal: Als wat werkt u?", "a": ["Кем вы работаете"], "e": "кто → кем."},
+   {"t": "order", "q": "Zet in volgorde: Hij werkt als monteur.", "w": ["Он", "работает", "механиком"], "e": "механик → механиком."},
+   {"t": "order", "q": "Zet in volgorde: Mijn zus is arts.", "w": ["Моя", "сестра", "врач"], "e": "Zonder werkwoord."},
+   {"t": "order", "q": "Zet in volgorde: Wij werken in een fabriek.", "w": ["Мы", "работаем", "на", "заводе"], "e": "на заводе = in de fabriek (vaste zin)."},
+   {"t": "mc", "q": "Wat betekent «чертёж»?", "o": ["tekening", "project", "fabriek", "baas"], "a": 0, "e": "чертёж = tekening."},
+   {"t": "mc", "q": "Wat is «начальник»?", "o": ["baas", "collega", "student", "chauffeur"], "a": 0, "e": "начальник = baas, коллега = collega."},
+  ]
+ }
+});

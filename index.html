@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14306b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Русский">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<title>Русский шаг за шагом</title>
+<style>:root{--bg:#f3f5fa;--card:#fff;--ink:#0e1c40;--mut:#5a6786;--navy:#14306b;--red:#c0313b;--ok:#1b7f48;--line:#dbe2ee;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1430;--card:#122248;--ink:#eef2fb;--mut:#9fb0d4;--navy:#3b63c4;--line:#243768;--ok:#4cc27f;--red:#ef6a73;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1430;--card:#122248;--ink:#eef2fb;--mut:#9fb0d4;--navy:#3b63c4;--line:#243768;--ok:#4cc27f;--red:#ef6a73;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#fff;padding:12px 16px 0;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header h1{margin:0 0 8px;font:700 20px Georgia,serif}
+header h1 span{color:#ff9aa1}
+nav{display:flex;gap:2px;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:#cdd8f3;padding:8px 12px;font:inherit;font-size:14px;white-space:nowrap;cursor:pointer}
+nav button.on{color:#fff;border-color:#ff9aa1;font-weight:600}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:14px}
+h2{font:700 20px Georgia,serif;margin:0 0 10px}h3{font-size:16px;margin:14px 0 6px}
+.mut{color:var(--mut);font-size:14px}.ru{font-family:Georgia,"Times New Roman",serif;font-size:1.15em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{border-left:3px solid var(--red);padding-left:10px}.stat b{display:block;font-size:22px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--navy)}
+button.b,a.b{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:10px 14px;font:inherit;cursor:pointer;margin:3px 3px 3px 0}
+button.b.s{background:none;color:var(--ink);border:1px solid var(--line)}button.b.r{background:var(--red)}
+button.sm{padding:4px 8px;font-size:13px}
+a.b{display:inline-block;text-decoration:none}select{margin:4px 0}
+.opts button{display:block;width:100%;text-align:left;margin:6px 0}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px;width:100%;margin:4px 0}
+textarea{min-height:110px;font:12px monospace}
+.fb{padding:10px;border-radius:6px;margin:10px 0;border-left:4px solid}.fb.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.fb.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
+.task{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.task.d span{text-decoration:line-through;color:var(--mut)}.task input{width:auto;margin:0}
+.chips button{margin:3px}.pick{min-height:42px;border:1px dashed var(--line);border-radius:6px;padding:6px;margin:8px 0}
+.days{display:flex;gap:4px;margin-bottom:8px;overflow-x:auto}.days button{flex:1}
+.cols{display:flex;align-items:flex-end;gap:4px;height:90px}.cols div{flex:1;background:var(--navy);min-height:2px;border-radius:3px 3px 0 0}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
+.wrap{overflow-x:auto}
+.ban{background:var(--card);border:1px solid var(--red);border-radius:8px;padding:10px 12px;margin:10px 16px;font-size:14px}
+#banner:empty{display:none}
+</style>
+</head><body>
+<header><h1>Русский <span>шаг за шагом</span></h1><nav id="nav"></nav></header>
+<div id="banner"></div>
+<main id="app"></main>
+<script src="config.js"></script>
+<script src="registry.js"></script>
+<script src="audio-keys.js"></script>
+<script src="plan.js"></script>
+<script src="lessons/week-01.js"></script>
+<script src="lessons/week-02.js"></script>
+<script src="lessons/week-03.js"></script>
+<script src="lessons/week-04.js"></script>
+<script src="lessons/week-05.js"></script>
+<script src="lessons/week-06.js"></script>
+<script src="lessons/week-07.js"></script>
+<script src="lessons/week-08.js"></script>
+<script src="lessons/week-09.js"></script>
+<script src="lessons/week-20.js"></script>
+<script src="storage.js"></script>
+<script src="backend-fake.js"></script>
+<script src="demo-data.js"></script>
+<script src="audio-store.js"></script>
+<script src="app.js"></script>
+<script src="car.js"></script>
+<script src="badge.js"></script>
+<script src="update.js"></script>
+<script src="start.js"></script>
+</body></html>
