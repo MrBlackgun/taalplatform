@@ -1,6 +1,6 @@
 /* Instellingen van de app. Wordt ook door de service worker gelezen (daarom self i.p.v. window). */
 self.APP_CONFIG={
- version:"0.3.2",              // verhoog bij ELKE wijziging: dan meldt de app "Nieuwe versie beschikbaar"
+ version:"0.3.3",              // verhoog bij ELKE wijziging: dan meldt de app "Nieuwe versie beschikbaar"
  backend:"firebase",          // "local" = alleen op dit apparaat | "fake" = demo in het geheugen | "firebase" = echte Firestore
  storageKey:"taalplatform",
  audioExt:"mp3",               // Piper-stemmen staan als mp3 in audio/<stem>/<hash>.mp3
