@@ -6,6 +6,9 @@ Wat het doet
   2. Downloadt de stemmen (eenmalig, ongeveer 60 MB per stem) naar tools/voices/.
   3. Maakt voor elke tekst een klein mp3-bestand: audio/<stem>/<hash>.mp3
      (<hash> is dezelfde code die de app uit de tekst berekent, zie audio-keys.js).
+     Voor de Russische stemmen maakt het ook een LANGZAME versie: audio/<stem>/slow/<hash>.mp3.
+     Die wordt door Piper zelf rustiger uitgesproken (klanken langer, pauzes tussen zinnen) en dus niet
+     uitgerekt door de browser; daarom klinkt hij niet vervormd. De knop "½ tempo" in de app speelt dit bestand.
   4. Maakt audio/stil.mp3: een halve seconde stilte, die de Autostand gebruikt voor de pauzes.
 
 Gebruik
@@ -13,6 +16,9 @@ Gebruik
   python tools/generate_audio.py                   alles maken (bestaande bestanden worden overgeslagen)
   python tools/generate_audio.py --stems irina nl  alleen deze stemmen
   python tools/generate_audio.py --check           controleren of alles er is en hoe groot het is
+  python tools/generate_audio.py --opnieuw         bestaande bestanden overschrijven (na een tempo-wijziging)
+  python tools/generate_audio.py --alleen langzaam  alleen de langzame bestanden maken (of: normaal)
+  python tools/generate_audio.py --normaal-schaal 1.2 --langzaam-schaal 1.7 --sample   andere tempo's proberen
 
 Je mag het script stoppen (Ctrl+C) en later opnieuw starten: het gaat verder waar het bleef.
 """
@@ -34,6 +40,14 @@ AUDIO_DIR = ROOT / "audio"
 KBPS = 32
 OUT_RATE = 22050   # alle bestanden hebben dezelfde samplefrequentie, anders kun je ze niet aan elkaar plakken
 EXT = "mp3"
+
+# Tempo van de stem. "Schaal" = Piper-instelling length_scale: de duur van elke klank. 1.0 = zoals de stem is bedoeld,
+# hoger = langzamer (1.12 = 12% langzamer). Wordt vermenigvuldigd met de eigen instelling van de stem.
+SCALE_NORMAL = 1.12     # normale bestanden van de Russische stemmen (iets rustiger dan standaard)
+SCALE_SLOW = 1.55       # langzame bestanden (knop "½ tempo"): ongeveer 65% van de normale snelheid, goed te volgen
+GAP_NORMAL = 0.25       # stilte (seconden) tussen zinnen in één bestand
+GAP_SLOW = 0.45
+SLOW_MAX_CHARS = 90     # langzame versie alleen voor woorden en korte zinnen, dat houdt de repo klein
 
 # stem in de app -> naam van de Piper-stem. Wil je een andere stem? Pas het rechterdeel aan.
 VOICES = {
@@ -81,21 +95,39 @@ def load_voice(stem):
     return PiperVoice.load(str(model), config_path=str(conf))
 
 
-def synth(voice, text):
-    """Tekst -> (samplefrequentie, int16-getallen). Werkt met oude en nieuwe versies van piper-tts."""
+def _piper_api():
+    """Geeft SynthesisConfig terug (nieuwe piper-tts) of None (oude versie)."""
+    try:
+        from piper_tts import SynthesisConfig
+        return SynthesisConfig
+    except ImportError:
+        try:
+            from piper import SynthesisConfig
+            return SynthesisConfig
+        except ImportError:
+            return None
+
+
+def synth(voice, text, scale=1.0, gap_s=GAP_NORMAL):
+    """Tekst -> (samplefrequentie, int16-getallen). scale = length_scale-factor (hoger = langzamer).
+    Werkt met oude en nieuwe versies van piper-tts."""
     import numpy as np
-    parts, rate, gap = [], None, None
+    base = getattr(voice.config, "length_scale", None) or 1.0
+    ls = base * scale
+    parts, rate = [], None
     if hasattr(voice, "synthesize_stream_raw"):               # piper-tts 1.2 en ouder
         rate = voice.config.sample_rate
-        chunks = [np.frombuffer(b, dtype=np.int16) for b in voice.synthesize_stream_raw(text)]
+        chunks = [np.frombuffer(b, dtype=np.int16) for b in voice.synthesize_stream_raw(text, length_scale=ls)]
     else:                                                      # piper-tts 1.3 en nieuwer
         chunks = []
-        for ch in voice.synthesize(text):
+        cfg_cls = _piper_api()
+        kw = {"syn_config": cfg_cls(length_scale=ls)} if cfg_cls else {}
+        for ch in voice.synthesize(text, **kw):
             rate = ch.sample_rate
             chunks.append(np.frombuffer(ch.audio_int16_bytes, dtype=np.int16))
     if not chunks or rate is None:
         raise RuntimeError("Piper gaf geen geluid terug")
-    gap = np.zeros(int(rate * 0.25), dtype=np.int16)           # kort stilte tussen zinnen
+    gap = np.zeros(int(rate * gap_s), dtype=np.int16)          # stilte tussen zinnen
     for i, c in enumerate(chunks):
         if i:
             parts.append(gap)
@@ -137,8 +169,8 @@ def silence_mp3(ms):
     return bytes(enc.encode(np.zeros(int(OUT_RATE * ms / 1000), dtype=np.int16).tobytes()) + enc.flush())
 
 
-def path_for(stem, h):
-    return AUDIO_DIR / stem / f"{h}.{EXT}"
+def path_for(stem, h, slow=False):
+    return AUDIO_DIR / stem / ("slow" if slow else "") / f"{h}.{EXT}"
 
 
 def load_texts():
@@ -151,36 +183,49 @@ def items_for(stem, data):
     return data["nl"] if stem == "nl" else data["ru"]
 
 
-def generate(stems, data, limit=None):
+def slow_items(stem, data):
+    """Welke teksten krijgen een langzame versie: alleen Russisch, en alleen woorden en korte zinnen."""
+    return [] if stem == "nl" else [it for it in items_for(stem, data) if len(it["t"]) <= SLOW_MAX_CHARS]
+
+
+def generate(stems, data, limit=None, only=None, redo=False):
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
     sil = AUDIO_DIR / "stil.mp3"
     if not sil.exists():
         sil.write_bytes(silence_mp3(500))
     for stem in stems:
-        todo = [it for it in items_for(stem, data) if not path_for(stem, it["h"]).exists()]
-        if limit:
-            todo = todo[:limit]
-        total = len(items_for(stem, data))
-        print(f"\n=== {stem}: {total - len([i for i in items_for(stem, data) if not path_for(stem, i['h']).exists()])} van {total} al klaar, {len(todo)} te maken ===")
-        if not todo:
-            continue
-        voice = load_voice(stem)
-        (AUDIO_DIR / stem).mkdir(parents=True, exist_ok=True)
-        t0 = time.time()
-        for n, it in enumerate(todo, 1):
-            try:
-                rate, x = synth(voice, it["t"])
-                data_mp3 = to_mp3(rate, trim(rate, x))
-            except Exception as e:
-                print(f"  overgeslagen: «{it['t']}» ({e})")
+        voice = None
+        for slow in (False, True):
+            if only == ("langzaam" if not slow else "normaal"):
                 continue
-            p = path_for(stem, it["h"])
-            tmp = p.with_suffix(".part")
-            tmp.write_bytes(data_mp3)
-            tmp.replace(p)                      # pas een heel bestand krijgt zijn echte naam
-            if n % 25 == 0 or n == len(todo):
-                el = time.time() - t0
-                print(f"  {n}/{len(todo)}  nog ongeveer {int(el / n * (len(todo) - n) / 60) + 1} min", flush=True)
+            items = slow_items(stem, data) if slow else items_for(stem, data)
+            todo = [it for it in items if redo or not path_for(stem, it["h"], slow).exists()]
+            if limit:
+                todo = todo[:limit]
+            soort = "langzaam" if slow else "normaal"
+            print(f"\n=== {stem} ({soort}): {len(items) - len([i for i in items if not path_for(stem, i['h'], slow).exists()])} van {len(items)} al klaar, {len(todo)} te maken ===")
+            if not todo:
+                continue
+            if voice is None:
+                voice = load_voice(stem)
+            (AUDIO_DIR / stem / ("slow" if slow else "")).mkdir(parents=True, exist_ok=True)
+            scale = SCALE_SLOW if slow else (1.0 if stem == "nl" else SCALE_NORMAL)
+            gap = GAP_SLOW if slow else GAP_NORMAL
+            t0 = time.time()
+            for n, it in enumerate(todo, 1):
+                try:
+                    rate, x = synth(voice, it["t"], scale, gap)
+                    data_mp3 = to_mp3(rate, trim(rate, x))
+                except Exception as e:
+                    print(f"  overgeslagen: «{it['t']}» ({e})")
+                    continue
+                p = path_for(stem, it["h"], slow)
+                tmp = p.with_suffix(".part")
+                tmp.write_bytes(data_mp3)
+                tmp.replace(p)                      # pas een heel bestand krijgt zijn echte naam
+                if n % 25 == 0 or n == len(todo):
+                    el = time.time() - t0
+                    print(f"  {n}/{len(todo)}  nog ongeveer {int(el / n * (len(todo) - n) / 60) + 1} min", flush=True)
 
 
 def sample(stems, data):
@@ -190,10 +235,13 @@ def sample(stems, data):
         pick = (["Здравствуйте, меня зовут Мартин.", "Сколько стоит билет?", "Я работаю инженером."]
                 if stem != "nl" else ["Ik werk als ingenieur.", "Hoeveel kost het kaartje?", "Dit is mijn auto."])
         for i, t in enumerate(pick, 1):
-            rate, x = synth(voice, t)
+            rate, x = synth(voice, t, 1.0 if stem == "nl" else SCALE_NORMAL)
             (SAMPLE_DIR / f"{stem}-{i}.mp3").write_bytes(to_mp3(rate, trim(rate, x)))
-        print(f"  {stem}: voorbeelden in tools/sample/")
-    print("\nLuister naar tools/sample/*.mp3. Bevalt een stem niet, haal hem dan weg met --stems of pas VOICES bovenin aan.")
+            if stem != "nl":
+                rate, x = synth(voice, t, SCALE_SLOW, GAP_SLOW)
+                (SAMPLE_DIR / f"{stem}-{i}-langzaam.mp3").write_bytes(to_mp3(rate, trim(rate, x)))
+        print(f"  {stem}: voorbeelden in tools/sample/ (normaal en -langzaam)")
+    print("\nLuister naar tools/sample/*.mp3. Te snel of te langzaam? Pas SCALE_NORMAL / SCALE_SLOW bovenin aan, of gebruik --normaal-schaal en --langzaam-schaal.")
 
 
 def check(stems, data):
@@ -204,7 +252,11 @@ def check(stems, data):
         missing = [i for i in items if not path_for(stem, i["h"]).exists()]
         size = sum(path_for(stem, i["h"]).stat().st_size for i in items if path_for(stem, i["h"]).exists())
         grand += size
-        print(f"{stem:7} {len(items) - len(missing):5} van {len(items)} aanwezig, {size / 1e6:6.2f} MB")
+        sl = slow_items(stem, data)
+        sl_have = [i for i in sl if path_for(stem, i["h"], True).exists()]
+        size += sum(path_for(stem, i["h"], True).stat().st_size for i in sl_have)
+        grand += sum(path_for(stem, i["h"], True).stat().st_size for i in sl_have)
+        print(f"{stem:7} {len(items) - len(missing):5} van {len(items)} aanwezig, {size / 1e6:6.2f} MB" + (f"  (langzaam: {len(sl_have)} van {len(sl)})" if sl else ""))
         if missing:
             ok = False
             print("        ontbreekt o.a.:", ", ".join(m["t"] for m in missing[:5]))
@@ -213,19 +265,28 @@ def check(stems, data):
 
 
 def main():
+    global SCALE_NORMAL, SCALE_SLOW
     ap = argparse.ArgumentParser(description="Audio maken voor de app met Piper")
     ap.add_argument("--stems", nargs="+", choices=list(VOICES), default=list(VOICES))
     ap.add_argument("--sample", action="store_true", help="alleen 3 voorbeeldzinnen per stem")
     ap.add_argument("--check", action="store_true", help="alleen controleren, niets maken")
     ap.add_argument("--limit", type=int, help="maximaal zoveel bestanden per stem (om te proberen)")
+    ap.add_argument("--opnieuw", action="store_true", help="bestaande bestanden overschrijven (nodig na een tempo-wijziging)")
+    ap.add_argument("--alleen", choices=["normaal", "langzaam"], help="maak alleen normale of alleen langzame bestanden")
+    ap.add_argument("--normaal-schaal", type=float, help=f"length_scale voor normale bestanden (nu {SCALE_NORMAL})")
+    ap.add_argument("--langzaam-schaal", type=float, help=f"length_scale voor langzame bestanden (nu {SCALE_SLOW})")
     a = ap.parse_args()
+    if a.normaal_schaal:
+        SCALE_NORMAL = a.normaal_schaal
+    if a.langzaam_schaal:
+        SCALE_SLOW = a.langzaam_schaal
     data = load_texts()
     if a.check:
         sys.exit(0 if check(a.stems, data) else 1)
     if a.sample:
         sample(a.stems, data)
         return
-    generate(a.stems, data, a.limit)
+    generate(a.stems, data, a.limit, a.alleen, a.opnieuw)
     print()
     check(a.stems, data)
     print("\nKlaar. Zet de map audio/ in je repo (zie README, onderdeel Audio) en verhoog version in config.js.")

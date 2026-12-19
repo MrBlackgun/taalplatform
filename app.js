@@ -92,7 +92,7 @@ function voc(){
 
 function gram(){return `<div class=card><h2>Grammatica</h2><p class=mut>Stapsgewijs; eerdere onderwerpen komen terug in de toetsen.</p>`+GRAM.map(g=>`<div class=task><span>${g}</span>${GDONE[g]?`<button class="b sm" style="margin-left:auto" data-a="les" data-v="${GDONE[g]}">Naar les</button>`:`<span class=mut style="margin-left:auto">gepland</span>`}</div>`).join("")+"</div>"}
 
-function lis(){const ex=words();return `<div class=card><h2>Luisteren</h2><p class=mut>Gebruikt de Russische stem van je browser (indien beschikbaar). Tempo: ${S.rate.toFixed(2)}x</p><input type=range min=0.4 max=1.2 step=0.05 value=${S.rate} data-a="rate"><div class=wrap><table>`+ex.map(w=>`<tr><td class=ru>${esc(w.ex)}</td><td class=mut>${esc(w.exnl)}</td><td><button class="b sm" data-a="say" data-v="${esc(w.ex)}">Speel</button><button class="b s sm" data-a="say3" data-v="${esc(w.ex)}">3x</button></td></tr>`).join("")+`</table></div></div>`}
+function lis(){const ex=words();return `<div class=card><h2>Luisteren</h2><p class=mut>Gebruikt de Russische stem van je browser (indien beschikbaar). Tempo: ${S.rate.toFixed(2)}x</p><input type=range min=0.7 max=1.2 step=0.05 value=${S.rate} data-a="rate"><div class=wrap><table>`+ex.map(w=>`<tr><td class=ru>${esc(w.ex)}</td><td class=mut>${esc(w.exnl)}</td><td><button class="b sm" data-a="say" data-v="${esc(w.ex)}">Speel</button><button class="b s sm" data-a="say3" data-v="${esc(w.ex)}">3x</button></td></tr>`).join("")+`</table></div></div>`}
 
 function toets(){return `<div class=card><h2>Toetsen</h2><p>De A1-eindtoets bestaat uit 10 willekeurige vragen uit alle lessen. Je promoveert bij minstens 80% én 15 gekende woorden.</p><button class=b data-a="test">Start A1-eindtoets</button></div><div class=card><h3>Resultaten</h3>${S.res.length?S.res.slice().reverse().map(r=>`<div class=task><span>${r.d} · ${esc(r.n)}</span><b style="margin-left:auto">${r.p}%</b></div>`).join(""):"<p class=mut>Nog geen toetsen gemaakt.</p>"}</div>`}
 
@@ -270,9 +270,15 @@ AudioStore.init().then(()=>AudioStore.stems().forEach(v=>{if(v!=='nl'&&!AVV.incl
 /* Eerst de offline kopie (zie audio-store.js), anders het bestand van de server, anders de browserstem.
    Er is één gedeelde audiospeler (AUEL): op een iPhone mag een speler die je zelf startte daarna ook later zelf afspelen. */
 function say(t,r){if(!AVV.length){tts(t,r);return}let f=0;const fb=()=>{if(!f){f=1;tts(t,r)}};
- const v=(S.voice&&AVV.includes(S.voice))?S.voice:AVV[Math.floor(Math.random()*AVV.length)],rel='audio/'+v+'/'+H(t)+'.'+EXT;
- const go=src=>{try{AUEL.pause();AUEL.dataset.car='';AUEL.onerror=fb;AUEL.src=src;AUEL.defaultPlaybackRate=r||S.rate;AUEL.playbackRate=r||S.rate;AUEL.play().catch(fb)}catch(e){fb()}};
- if(AudioStore.has(rel))AudioStore.url(rel).then(u=>go(u||rel));else go(rel)}
+ const v=(S.voice&&AVV.includes(S.voice))?S.voice:AVV[Math.floor(Math.random()*AVV.length)],h=H(t),relN='audio/'+v+'/'+h+'.'+EXT,relS='audio/'+v+'/slow/'+h+'.'+EXT;
+ /* go(bron, tempo, bijFout): speelt af; tempo 1 = bestand zoals het is. preservesPitch houdt de toonhoogte gelijk bij tempo-wijziging. */
+ const go=(src,rate,err)=>{try{AUEL.pause();AUEL.dataset.car='';AUEL.onerror=err||fb;AUEL.src=src;AUEL.preservesPitch=true;AUEL.webkitPreservesPitch=true;AUEL.defaultPlaybackRate=rate;AUEL.playbackRate=rate;AUEL.play().catch(err||fb)}catch(e){(err||fb)()}};
+ /* normaal bestand; uitgerekt tempo nooit onder 0.75, daaronder klinkt het vervormd */
+ const normal=rate=>{rate=Math.max(.75,rate||S.rate);if(AudioStore.has(relN))AudioStore.url(relN).then(u=>go(u||relN,rate));else go(relN,rate)};
+ if(!(r&&r<=.6)){normal(r);return}
+ /* ½ tempo: het langzaam uitgesproken bestand (audio/<stem>/slow/); ontbreekt dat, dan het normale bestand op 0.8 */
+ const back=()=>normal(.8);
+ if(AudioStore.has(relS))AudioStore.url(relS).then(u=>go(u||relS,1,back));else go(relS,1,back)}
 ACT.voice=(v,e)=>{S.voice=e.target.value;save();return 1};
 /* Themaset: alle woorden van de les van een week, in beide richtingen, met zinnen en luisteren */
 function curWeek(){if(!S.start)S.start=day();return Math.max(0,Math.floor((new Date(day())-new Date(S.start))/6048e5))}
