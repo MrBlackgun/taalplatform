@@ -18,11 +18,17 @@ const words=()=>W.concat(S.custom);
 const byId=id=>words().find(w=>w.id===id);
 
 /* ===== WEEKPLANNING ===== */
-const DN=["Ma","Di","Wo","Do","Vr","Za","Zo"];
+/* Weken lopen van zondag t/m zaterdag. mon() geeft de datum van de ZONDAG waarmee de huidige week begint (naam bleef behouden). */
+const DN=["Zo","Ma","Di","Wo","Do","Vr","Za"];
 const TT=[["Woordenschat herhalen",15,"voc"],["Dagles",25,"les"],["Luisteren",10,"lis"],["Schrijven: 3 eigen zinnen",10,"les"]];
-function mon(){const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return day(d)}
-function tdy(){return (new Date().getDay()+6)%7}
-function week(){const k=mon();if(!S.weeks[k]){S.weeks[k]=[];for(let d=0;d<7;d++)TT.forEach((t,i)=>S.weeks[k].push({id:d+"-"+i,d,t:t[0],m:t[1],go:t[2],done:false}));save()}return S.weeks[k]}
+function mon(){const d=new Date();d.setDate(d.getDate()-d.getDay());return day(d)}
+function tdy(){return new Date().getDay()}
+/* Nieuwe week: oude planningen waren van maandag t/m zondag. Voortgang wordt overgenomen: zondag komt uit de vorige maandag-week (d=6),
+   maandag t/m zaterdag uit de maandag-week die erna begint (d=0..5). Ontbrekende dagen krijgen een verse planning. */
+function week(){const k=mon();if(!S.weeks[k]){const at=n=>{const d=new Date(k+"T12:00");d.setDate(d.getDate()+n);return day(d)},a=S.weeks[at(-6)]||[],b=S.weeks[at(1)]||[],w=[];
+ for(let d=0;d<7;d++){const old=d==0?a.filter(t=>t.d==6):b.filter(t=>t.d==d-1);
+  if(old.length)old.forEach(t=>w.push({...t,d}));else TT.forEach((t,i)=>w.push({id:"n"+d+"-"+i,d,t:t[0],m:t[1],go:t[2],done:false}))}
+ S.weeks[k]=w;save()}return S.weeks[k]}
 function hoursTotal(){return Object.values(S.log).reduce((a,b)=>a+b,0)/60}
 
 /* ===== SM-2 herhaling: q = 1 (opnieuw), 3 (moeilijk), 4 (goed), 5 (makkelijk) ===== */
@@ -41,7 +47,7 @@ function tts(t,r){try{speechSynthesis.cancel();const u=new SpeechSynthesisUttera
 function say(t,r){let f=0;const fb=()=>{if(!f){f=1;tts(t,r)}};try{if(AU)AU.pause();AU=new Audio("audio/"+H(t)+'.'+EXT);AU.playbackRate=r||S.rate;AU.onerror=fb;AU.play().catch(fb)}catch(e){fb()}}
 
 /* ===== STATUS ===== */
-let V="dash",R=null,Q=null,filt="Alle",tab=tdy();
+let LASTACT=null,V="dash",R=null,Q=null,filt="Alle",tab=tdy();
 const NAV=[["dash","Dashboard"],["les","Mijn lessen"],["voc","Woordenschat"],["gram","Grammatica"],["lis","Luisteren"],["toets","Toetsen"],["voor","Voortgang"],["inst","Instellingen"]];
 
 /* ===== OEFENRUNNER (lessen en toetsen) ===== */
@@ -106,7 +112,23 @@ function inst(){return `<div class=card><h2>Instellingen en back-up</h2>${codeBl
 const VIEWS={dash,les,voc,gram,lis,toets,voor,inst},AFTER=[];
 function render(){$("#nav").innerHTML=NAV.map(n=>`<button class="${V==n[0]?"on":""}" data-a="nav" data-v="${n[0]}">${n[1]}</button>`).join("");
  $("#app").innerHTML=SP?spHTML():R?runHTML():(VIEWS[V]||dash)();
- AFTER.forEach(f=>{try{f()}catch(e){}})}
+ saveRun();AFTER.forEach(f=>{try{f()}catch(e){}})}
+
+/* ===== LESSTAND BEWAREN =====
+   Na elke stap (render) wordt de lopende les opgeslagen in localStorage (alleen op dit apparaat, niet in Firestore).
+   Bij het starten van de app gaat de les automatisch verder waar je was (resumeRun, aangeroepen in start.js).
+   onEnd is een functie en kan niet worden opgeslagen: daarom onthouden we welke knop de les startte (R.src),
+   starten we die opnieuw en zetten daarna de bewaarde stand terug. */
+const RUNKEY=(self.APP_CONFIG.storageKey||'app')+'-run';let RESUMING=false,RUNHOLD=true;
+function saveRun(){if(RESUMING||RUNHOLD)return;try{
+ if(R&&R.src&&R.steps&&!R.end){const{onEnd,cur,list,...st}=R;localStorage.setItem(RUNKEY,JSON.stringify({src:R.src,V,st}))}
+ else localStorage.removeItem(RUNKEY)}catch(e){}}
+function resumeRun(){let d=null;try{d=JSON.parse(localStorage.getItem(RUNKEY)||'null')}catch(e){}
+ RESUMING=true;
+ try{if(d&&d.src&&d.st&&d.st.steps&&ACT[d.src.a]){ACT[d.src.a](d.src.v);
+   if(R&&R.steps){Object.assign(R,d.st);R.cur=R.steps[R.si]||null;R.list=(R.cur&&R.cur.k=='ex')?R.cur.list:[];if(d.V)V=d.V}else R=null}}
+ catch(e){R=null}
+ RESUMING=false;RUNHOLD=false}
 
 /* ===== ACTIES (één listener voor alle knoppen) ===== */
 const ACT={
@@ -136,7 +158,7 @@ let rc=0;function confirmClick(){rc++;setTimeout(()=>rc=0,4000);if(rc<2){$("#msg
 function alert_(m){setTimeout(()=>{const a=$("#app");a.insertAdjacentHTML("afterbegin",`<div class="fb no">${m}</div>`)},0)}
 function fire(e){const el=e.target.closest("[data-a]");if(!el)return;if(e.type=="click"&&(el.tagName=="SELECT"||el.type=="range"||el.type=="checkbox"))return;
  if(e.type=="change"&&!(el.tagName=="SELECT"||el.type=="range"||el.type=="checkbox"))return;
- const skip=ACT[el.dataset.a](el.dataset.v,e);if(skip===1)return;render()}
+ LASTACT={a:el.dataset.a,v:el.dataset.v};const skip=ACT[el.dataset.a](el.dataset.v,e);if(skip===1)return;render()}
 document.addEventListener("click",fire);document.addEventListener("change",fire);
 /* ===== v2: woordenbank (nooit letter voor letter typen), mix en match, beheersing, dagelijkse mix ===== */
 const UT=REG.ut;
@@ -214,7 +236,7 @@ function say(t,r){if(!HASAUDIO){tts(t,r);return}let f=0;const fb=()=>{if(!f){f=1
 function tts(t,r){try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=ruVoice();u.lang='ru-RU';if(v)u.voice=v;u.rate=r||S.rate;speechSynthesis.speak(u);
  if(!v&&!WARNED){WARNED=true;alert_('Geen Russische stem gevonden op dit apparaat. Installeer een Russische stem in de spraakinstellingen van je telefoon of computer, of gebruik de AI-stemmen via het script.')}}catch(e){}}
 /* ===== synchronisatie: zie storage.js. Hier alleen de koppeling met het scherm ===== */
-function setSync(m){const e=document.getElementById('sync');if(e)e.textContent=m}
+let SYNCMSG='';function setSync(m){SYNCMSG=m;const e=document.getElementById('sync');if(e)e.textContent=m;const k=document.getElementById('syncs');if(k)k.textContent=m}
 (function(){const d=document.createElement('div');d.id='sync';d.style.cssText='font-size:12px;color:#cdd8f3;margin:-4px 0 8px';d.textContent='Synchroniseren...';document.querySelector('header h1').after(d)})();
 document.addEventListener('click',()=>Store.unboot(),true);
 /* Eerste tik: de audiospeler "ontgrendelen" (iPhone staat afspelen alleen toe nadat jij de speler hebt gestart) */
@@ -235,7 +257,7 @@ function sayBlock(x){const t=ruOf(x);if(!t)return '';const ph=phrase(t);return `
 let SP=null,SPT=null,AVV=[];
 /* Een les is een reeks stappen: kaartjes (3 woorden), tekst (uitleg) en oefeningen */
 function startSteps(title,steps,onEnd){steps.forEach(s=>{if(s.k=='ex')s.list=rnd(s.list.map(prep))});
- R={title,steps,si:-1,n0:steps.filter(s=>s.k=='ex').reduce((a,s)=>a+s.list.length,0),sc:0,fb:null,pk:[],onEnd,end:false,list:[],i:0,cur:null};nextStep();render()}
+ R={title,steps,si:-1,n0:steps.filter(s=>s.k=='ex').reduce((a,s)=>a+s.list.length,0),sc:0,fb:null,pk:[],onEnd,end:false,list:[],i:0,cur:null,src:LASTACT};nextStep();render()}
 function startRun(title,list,onEnd){startSteps(title,[{k:'ex',list}],onEnd)}
 function nextStep(){R.si++;R.fb=null;R.pk=[];if(R.si>=R.steps.length){R.msg=R.onEnd(R.sc,R.n0);R.end=true;R.cur=null;return}R.cur=R.steps[R.si];if(R.cur.k=='ex'){R.list=R.cur.list;R.i=0}}
 function cardsHTML(s){return `<h3>${esc(s.t)}</h3>`+s.w.map(i=>{const w=byId(i);return `<div class='card' style='margin:8px 0'><div class='ru' style='font-size:24px'>${esc(stressed(w.ru))}</div><div><b>${esc(w.nl)}</b></div><div class='mut'>Uitspraak: ${esc(w.ph)}</div><div class='ru'>${esc(w.ex)}</div><div class='mut'>${esc(w.exnl)}</div><button class='b s sm' data-a='say' data-v='${esc(w.ru)}'>Luister woord</button><button class='b s sm' data-a='say' data-v='${esc(w.ex)}'>Luister zin</button></div>`}).join('')+`<button class='b' data-a='step'>Oefen deze woorden</button>`}
@@ -281,7 +303,8 @@ function say(t,r){if(!AVV.length){tts(t,r);return}let f=0;const fb=()=>{if(!f){f
  if(AudioStore.has(relS))AudioStore.url(relS).then(u=>go(u||relS,1,back));else go(relS,1,back)}
 ACT.voice=(v,e)=>{S.voice=e.target.value;save();return 1};
 /* Themaset: alle woorden van de les van een week, in beide richtingen, met zinnen en luisteren */
-function curWeek(){if(!S.start)S.start=day();return Math.max(0,Math.floor((new Date(day())-new Date(S.start))/6048e5))}
+/* Weeknummer in het curriculum: weken lopen van zondag t/m zaterdag, net als de weekplanning (dus niet per 7 dagen vanaf je startdatum) */
+function curWeek(){if(!S.start)S.start=day();const sun=x=>{const d=new Date(x+'T12:00');d.setDate(d.getDate()-d.getDay());return d};return Math.max(0,Math.round((sun(day())-sun(S.start))/6048e5))}
 ACT.theme=v=>{const p=A1PLAN[+v],l=p&&LES.find(x=>x.id==p[2]);if(!l){alert_('Voor week '+(+v+1)+' is nog geen les uitgewerkt.');return}
  const L=[];l.v.forEach(i=>{const w=byId(i);if(w)L.push(...wexs(w))});rnd(l.v).slice(0,3).forEach(i=>{const w=byId(i),s=w&&sex(w);if(s)L.push(s)});rnd(l.v).slice(0,3).forEach(i=>{const w=byId(i);if(w)L.push(lis1(w))});
  startRun('Themaset week '+(+v+1)+': '+p[0],L,()=>'Goed gedaan. Woorden die fout gingen, komen eerder terug in je herhaalset.')};
@@ -304,7 +327,7 @@ function codeBlock(){
  if(!Store.hasBackend)return `<h3>Herstelcode</h3><p class=mut>Synchronisatie staat nog uit. Je voortgang staat alleen op dit apparaat; maak een back-up met de knoppen hieronder.</p>`;
  const c=Store.code;
  return `<h3>Herstelcode</h3><p class=mut>Met deze code haal je je voortgang terug op een nieuw apparaat of na het wissen van je browser. Bewaar hem veilig: wie de code heeft, kan je voortgang lezen en wijzigen.</p>`+
- (c?`<div class=card style="font:700 19px monospace;text-align:center">${c}</div><button class=b data-a=ccode>Kopieer code</button>${navigator.share?'<button class="b s" data-a=cshare>Deel...</button>':''}<a class=b href="https://wa.me/?text=${encodeURIComponent(shareText())}" target=_blank rel=noopener>Deel via WhatsApp</a><button class="b s" data-a=cqr>${QRON?'Verberg QR-code':'Toon QR-code'}</button>${QRON?`<div style="text-align:center"><div id=qr style="display:inline-block;width:240px;max-width:100%;background:#fff;padding:8px;border-radius:8px">QR-code laden...</div></div><p class=mut>Scan met de camera van je andere telefoon: de link opent in Safari en vraagt of je wilt koppelen. Wie deze QR-code ziet, kan je voortgang lezen en wijzigen.</p>`:''}<p class=mut>Staat de app op het beginscherm van die andere telefoon? Dat is een aparte opslag dan Safari. Open dan de app zelf, ga naar Instellingen, plak daar de herstelcode bij "Koppel" en tik op Koppel.</p>`:`<button class=b data-a=mkcode>Maak herstelcode aan</button>`)+
+ (c?`<div class=card style="font:700 19px monospace;text-align:center">${c}</div><p><b>${/^Gesynchroniseerd/.test(SYNCMSG)?'✓ Gekoppeld.':'Gekoppeld aan deze code.'}</b> <span id=syncs class=mut>${esc(SYNCMSG)}</span></p><button class=b data-a=ccode>Kopieer code</button>${navigator.share?'<button class="b s" data-a=cshare>Deel...</button>':''}<a class=b href="https://wa.me/?text=${encodeURIComponent(shareText())}" target=_blank rel=noopener>Deel via WhatsApp</a><button class="b s" data-a=cqr>${QRON?'Verberg QR-code':'Toon QR-code'}</button>${QRON?`<div style="text-align:center"><div id=qr style="display:inline-block;width:240px;max-width:100%;background:#fff;padding:8px;border-radius:8px">QR-code laden...</div></div><p class=mut>Scan met de camera van je andere telefoon: de link opent in Safari en vraagt of je wilt koppelen. Wie deze QR-code ziet, kan je voortgang lezen en wijzigen.</p>`:''}<button class="b r" data-a=rot>Nieuwe herstelcode maken</button><p class=mut>Code uitgelekt of per ongeluk gedeeld? Maak dan een nieuwe. De oude code werkt daarna niet meer; koppel je andere apparaten opnieuw met de nieuwe code.</p><p class=mut>Staat de app op het beginscherm van die andere telefoon? Dat is een aparte opslag dan Safari. Open dan de app zelf, ga naar Instellingen, plak daar de herstelcode bij "Koppel" en tik op Koppel.</p>`:`<button class=b data-a=mkcode>Maak herstelcode aan</button>`)+
  `<h3>Dit apparaat koppelen aan een bestaande code</h3><input id=jc placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" autocapitalize=characters autocomplete=off><button class=b data-a=jgo>Koppel</button><p class=mut>Je huidige voortgang op dit apparaat wordt eerst apart bewaard.</p>`+(Store.isFake?demoBlock():'')}
 /* Scripts die pas nodig zijn als je erom vraagt (zoals de QR-bibliotheek) laden we dan pas */
 const LZ={};function lazy(src,test){if(test&&test())return Promise.resolve();return LZ[src]||(LZ[src]=new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>{delete LZ[src];no()};document.head.appendChild(e)}))}
@@ -317,7 +340,11 @@ ACT.ccode=()=>{try{navigator.clipboard.writeText(Store.code)}catch(e){}$('#msg')
 ACT.cshare=()=>{try{navigator.share({title:'Русский шаг за шагом',text:shareText()}).catch(()=>{})}catch(e){}return 1};
 ACT.diag=()=>{const e=$('#diag');e.textContent='Bezig met testen...';Store.diagnose().then(L=>{e.textContent=L.join('\n')});return 1};
 ACT.mkcode=()=>{Store.push().then(()=>render());return 1};
-ACT.jgo=async()=>{const m=await Store.join($('#jc').value);if(m)$('#msg').textContent=m;return 1};
+ACT.rot=async()=>{if(!confirm('Een nieuwe herstelcode maken?\n\nDe oude code werkt daarna niet meer. Je andere apparaten moet je opnieuw koppelen met de nieuwe code.'))return 1;
+ const m=await Store.rotate();if(m){$('#msg').textContent=m;return 1}
+ render();$('#msg').innerHTML=`<b>Nieuwe herstelcode actief ✓</b> Je voortgang staat nu onder ${Store.code}. Koppel andere apparaten opnieuw met deze code; op een apparaat met de oude code verschijnt een melding.`;return 1};
+ACT.jgo=async()=>{const m=await Store.join($('#jc').value);if(m){$('#msg').textContent=m;return 1}
+ render();const n=Object.keys(S.done).length;$('#msg').innerHTML=`<b>Gekoppeld ✓</b> Dit apparaat gebruikt nu herstelcode ${Store.code}. Je voortgang is geladen: ${n} ${n==1?'les':'lessen'} afgerond.`;return 1};
 ACT.jyes=async()=>{const m=await Store.join(Store.pendingJoin());Store.clearJoin();banner('join',m?`<b>${m}</b>`:'');if(!m)render();return 1};
 ACT.jno=()=>{Store.clearJoin();banner('join','')};
 ACT.sim1=()=>{Store.be().simulate();return 1};

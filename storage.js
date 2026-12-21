@@ -5,7 +5,7 @@
    Regel bij verschil: de nieuwste wijziging wint; de oudere versie wordt als back-up bewaard. */
 const Store=(()=>{
  const CFG=self.APP_CONFIG,KEY=CFG.storageKey,CK=KEY+'-code',AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
- let H=null,be=null,code=null,unsub=null,pushT=null,dirty=false,lastErr=null,pend,hasPend=false,boot=true,join=null,cflAt=0;
+ let H=null,be=null,code=null,unsub=null,pushT=null,dirty=false,lastErr=null,pend,hasPend=false,boot=true,join=null,cflAt=0,retired=false;
  const lget=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
  const norm=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,''),valid=c=>c.length===20&&[...c].every(x=>AL.includes(x));
  const fmt=c=>c?c.match(/.{4}/g).join('-'):'',rnd20=()=>[...crypto.getRandomValues(new Uint8Array(20))].map(x=>AL[x&31]).join('');
@@ -15,19 +15,24 @@ const Store=(()=>{
  const toDoc=S=>({json:JSON.stringify(S),u:S._u||0}),local=S=>lset(KEY,JSON.stringify(S));
  function load(){let S=null;try{S=JSON.parse(lget(KEY))}catch(e){}return S||fresh()}
  /* save: _u = tijdstip van de laatste lokale wijziging. Tijdens het opstarten telt een automatische opslag niet mee. */
- function save(S){if(!H||boot){local(S);return}S._u=Date.now();local(S);dirty=true;clearTimeout(pushT);pushT=setTimeout(push,1500)}
+ function save(S){if(!H||boot||retired){local(S);return}S._u=Date.now();local(S);dirty=true;clearTimeout(pushT);pushT=setTimeout(push,1500)}
  /* flush: een wijziging die nog op de timer van 1,5 s wacht, direct wegschrijven (bijv. net voordat je de app verlaat) */
  function flush(){if(dirty&&be&&!boot){clearTimeout(pushT);push()}}
  /* push: schrijf lokale voortgang weg. Eerst kijken of een ander apparaat intussen iets nieuwers schreef (force = al beoordeeld) */
  async function push(force){
   dirty=false;
+  if(retired)return;
   if(!be){st('Alleen lokaal opgeslagen');return}
   try{if(!code){code=rnd20();lset(CK,code)}const S=H.get(),u=S._u||(S._u=Date.now());
    if(!force){const r=await be.read(code);if(r&&(r.u||0)!==(S._base||0)&&(r.u||0)!==u){await reconcile(r);return}}
    await be.write(code,toDoc(S));S._base=u;local(S);st('Gesynchroniseerd '+stamp());listen()}catch(e){fail(e)}}
  function adopt(d){const S=JSON.parse(d.json);S._u=d.u||0;S._base=d.u||0;H.set(S);local(S);H.after();st('Gesynchroniseerd '+stamp())}
  /* reconcile: vergelijk de versie op de server (d) met de lokale versie */
+ /* Een vervangen herstelcode krijgt als "grafsteen" het document {_moved:1}: dat is geen voortgang, dus nooit overnemen of overschrijven */
+ const gone=d=>!!(d&&typeof d.json==='string'&&d.json.indexOf('"_moved"')>0);
+ function movedAway(){unlisten();clearTimeout(pushT);dirty=false;retired=true;boot=false;st('Deze herstelcode is vervangen. Ga naar Instellingen en vul de nieuwe code in bij Koppel.')}
  async function reconcile(d){
+  if(gone(d)){movedAway();return}
   if(H.busy()){pend=d;hasPend=true;return}        // midden in een les: later opnieuw proberen
   try{if(!d){await push(true);return}
    const S=H.get(),su=d.u||0,lu=S._u||0,base=S._base||0;
@@ -44,8 +49,20 @@ const Store=(()=>{
   const c=norm(raw);if(!valid(c))return 'Ongeldige herstelcode: 20 tekens, letters en cijfers.';
   if(!be)return 'Synchronisatie staat nog uit.';
   try{const d=await be.read(c);if(!d)return 'Deze herstelcode bestaat niet.';
-   lset(KEY+'-voor-koppelen',JSON.stringify(H.get()));unlisten();code=c;lset(CK,c);adopt(d);listen();return ''}
+   if(gone(d))return 'Deze herstelcode is vervangen door een nieuwe. Gebruik de nieuwe code.';
+   lset(KEY+'-voor-koppelen',JSON.stringify(H.get()));unlisten();code=c;lset(CK,c);retired=false;adopt(d);listen();return ''}
   catch(e){lastErr=e;return 'Geen verbinding, probeer het later opnieuw.'}}
+ /* rotate: nieuwe herstelcode maken. Eerst de voortgang onder de nieuwe code zetten (lukt dat niet, dan verandert er niets),
+    daarna de oude code onbruikbaar maken. Wissen mag niet van de regels, dus het oude document wordt overschreven. */
+ async function rotate(){
+  if(!be||!code)return 'Synchronisatie staat nog uit.';
+  try{const old=code,nc=rnd20(),S=H.get(),u=Date.now(),D=JSON.parse(JSON.stringify(S));D._u=u;D._base=u;
+   unlisten();clearTimeout(pushT);dirty=false;
+   await be.write(nc,toDoc(D));
+   S._u=u;S._base=u;code=nc;lset(CK,nc);retired=false;local(S);
+   try{await be.write(old,{json:'{"_moved":1}',u:Date.now()})}catch(e){}
+   listen();st('Gesynchroniseerd '+stamp());return ''}
+  catch(e){lastErr=e;listen();return 'Vernieuwen mislukt (geen verbinding?). Er is niets veranderd.'}}
  /* Foutcode van Firebase vertalen naar wat je moet doen (nummers verwijzen naar de README) */
  function hint(e){const c=String((e&&(e.code||e.message))||e||'');
   const m=[[/operation-not-allowed|configuration-not-found/,'Anoniem inloggen staat nog niet aan. README stap 5: Authentication > Sign-in method > Anonymous > Enable.'],
@@ -92,7 +109,7 @@ const Store=(()=>{
   addEventListener('online',listen);
   setInterval(()=>{if(hasPend&&!H.busy()){hasPend=false;reconcile(pend)}},5000)}
  return{init,load,save,fresh,push,
-  unboot:()=>{boot=false},join:joinCode,
+  unboot:()=>{boot=false},join:joinCode,rotate,
   pendingJoin:()=>join,clearJoin:()=>{join=null},
   diagnose,flush,lastHint:()=>lastErr?hint(lastErr):'',get code(){return fmt(code)},get hasBackend(){return !!be},get isFake(){return CFG.backend==='fake'},be:()=>be,
   link:()=>code?location.origin+location.pathname+'?join='+code:''}})();

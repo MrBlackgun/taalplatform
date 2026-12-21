@@ -49,7 +49,7 @@ window.firebaseBackend = function (cfg) {
     async diagnose() {
       const out = {};
       try { await limit(ready()); out.auth = true; } catch (e) { out.auth = false; out.code = e.code || e.message; return out; }
-      try { await limit(F.getDoc(mainRef('DIAGNOSETESTDIAGNOSE'))); out.db = true; } catch (e) { out.db = false; out.code = e.code || e.message; }
+      try { await limit(F.getDoc(mainRef('DEKTESTDEKTESTDEKTES'))); out.db = true; } catch (e) { out.db = false; out.code = e.code || e.message; }
       return out;
     },
     /* Luisteren: Firestore stuurt een bericht zodra een ander apparaat iets wijzigt. */

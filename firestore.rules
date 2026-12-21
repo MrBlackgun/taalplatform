@@ -14,17 +14,22 @@ service cloud.firestore {
           && d.u is number;
     }
 
+    // Een herstelcode is precies 20 tekens uit het alfabet van de app (A-Z en 2-9, zonder I en O). Zo kan niemand willekeurige namen aanmaken.
+    function validCode(code) {
+      return code.matches('[A-HJ-NP-Z2-9]{20}');
+    }
+
     // Voortgang: progress/<herstelcode van 20 tekens>
     match /progress/{code} {
       // Alleen één document ophalen mag (get), nooit een lijst van alle codes (list).
-      allow get: if request.auth != null && code.size() == 20;
-      allow create, update: if request.auth != null && code.size() == 20 && validDoc();
+      allow get: if request.auth != null && validCode(code);
+      allow create, update: if request.auth != null && validCode(code) && validDoc();
       allow list, delete: if false;
 
       // Back-ups bij een conflict: alleen toevoegen en ophalen, nooit wijzigen of wissen.
       match /backups/{id} {
-        allow get: if request.auth != null && code.size() == 20;
-        allow create: if request.auth != null && code.size() == 20 && validDoc();
+        allow get: if request.auth != null && validCode(code) && id.size() <= 40;
+        allow create: if request.auth != null && validCode(code) && id.size() <= 40 && validDoc();
         allow list, update, delete: if false;
       }
     }
