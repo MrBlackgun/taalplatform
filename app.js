@@ -120,8 +120,9 @@ function render(){$("#nav").innerHTML=NAV.map(n=>`<button class="${V==n[0]?"on":
    onEnd is een functie en kan niet worden opgeslagen: daarom onthouden we welke knop de les startte (R.src),
    starten we die opnieuw en zetten daarna de bewaarde stand terug. */
 const RUNKEY=(self.APP_CONFIG.storageKey||'app')+'-run';let RESUMING=false,RUNHOLD=true;
-function saveRun(){if(RESUMING||RUNHOLD)return;try{
- if(R&&R.src&&R.steps&&!R.end){const{onEnd,cur,list,...st}=R;localStorage.setItem(RUNKEY,JSON.stringify({src:R.src,V,st}))}
+let STASH=null;   /* een les die even is weggeborgen omdat je naar een ander tabblad ging: {R, vw} */
+function saveRun(){if(RESUMING||RUNHOLD)return;try{const r=R||(STASH&&STASH.R);
+ if(r&&r.src&&r.steps&&!r.end){const{onEnd,cur,list,...st}=r;localStorage.setItem(RUNKEY,JSON.stringify({src:r.src,V:r.vw||V,st}))}
  else localStorage.removeItem(RUNKEY)}catch(e){}}
 function resumeRun(){let d=null;try{d=JSON.parse(localStorage.getItem(RUNKEY)||'null')}catch(e){}
  RESUMING=true;
@@ -158,7 +159,7 @@ let rc=0;function confirmClick(){rc++;setTimeout(()=>rc=0,4000);if(rc<2){$("#msg
 function alert_(m){setTimeout(()=>{const a=$("#app");a.insertAdjacentHTML("afterbegin",`<div class="fb no">${m}</div>`)},0)}
 function fire(e){const el=e.target.closest("[data-a]");if(!el)return;if(e.type=="click"&&(el.tagName=="SELECT"||el.type=="range"||el.type=="checkbox"))return;
  if(e.type=="change"&&!(el.tagName=="SELECT"||el.type=="range"||el.type=="checkbox"))return;
- LASTACT={a:el.dataset.a,v:el.dataset.v};const skip=ACT[el.dataset.a](el.dataset.v,e);if(skip===1)return;render()}
+ LASTACT={a:el.dataset.a,v:el.dataset.v};const skip=ACT[el.dataset.a](el.dataset.v,e);if(R&&!R.vw)R.vw=V;if(skip===1)return;render()}
 document.addEventListener("click",fire);document.addEventListener("change",fire);
 /* ===== v2: woordenbank (nooit letter voor letter typen), mix en match, beheersing, dagelijkse mix ===== */
 const UT=REG.ut;
@@ -318,7 +319,8 @@ ACT.speed=()=>{R=null;Q=null;clearInterval(SPT);SP={left:60,ok:0,n:0,miss:[],end
  SPT=setInterval(()=>{if(!SP)return;SP.left--;const e=document.getElementById('spt');if(e)e.textContent=SP.left;if(SP.left<=0){clearInterval(SPT);SP.end=true;render()}},1000)};
 ACT.spa=v=>{if(!SP||SP.end)return;const q=SP.cur,ok=q.opts[+v]==q.c;SP.n++;if(ok)SP.ok++;else if(!SP.miss.includes(q.w))SP.miss.push(q.w);grade(q.w.id,ok?4:1);if(!q.dir)say(q.opts[+v]);SP.cur=spQ()};
 ACT.spstop=()=>{spStop();V='dash'};
-ACT.nav=v=>{V=v;R=null;Q=null;spStop()};
+/* Naar een ander tabblad gaan wist een lopende les niet meer: ze wordt weggeborgen en komt terug zodra je weer naar het tabblad van die les gaat */
+ACT.nav=v=>{if(R&&!R.end&&R.src&&R.steps)STASH={R,vw:R.vw||V};V=v;R=null;Q=null;spStop();if(STASH&&STASH.vw===v){R=STASH.R;STASH=null}};
 Object.assign(PHX,{'большой':'bal-SJOJ','моё':'ma-JO'});
 /* ===== herstelcode, koppelen en voorbeeldmodus ===== */
 let QRON=false;
